@@ -236,7 +236,6 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      /* Completely opaque so lower pages NEVER bleed through */
       background-color: #FCF8F1;
       transform-origin: left center;
       transform-style: preserve-3d;
@@ -244,7 +243,6 @@
       -webkit-backface-visibility: hidden;
       transition: transform 1.25s cubic-bezier(0.45, 0.05, 0.55, 0.95);
       will-change: transform;
-      /* Default hidden state to guarantee zero overlap */
       visibility: hidden;
       opacity: 0;
       pointer-events: none;
@@ -267,7 +265,6 @@
       transition: opacity 0.6s ease;
     }
 
-    /* Active settled page */
     .page.active-page {
       transform: rotateY(0deg);
       visibility: visible;
@@ -276,7 +273,6 @@
       z-index: 30;
     }
 
-    /* Settled flipped pages (strictly hidden) */
     .page.flipped {
       transform: rotateY(-178deg);
       visibility: hidden;
@@ -285,7 +281,6 @@
       z-index: 5;
     }
 
-    /* Settled upcoming pages (strictly hidden) */
     .page.upcoming-page {
       transform: rotateY(0deg);
       visibility: hidden;
@@ -294,7 +289,6 @@
       z-index: 5;
     }
 
-    /* Only visible during the 1250ms flip transition */
     .page.is-turning {
       visibility: visible !important;
       opacity: 1 !important;
@@ -313,7 +307,7 @@
       pointer-events: none !important;
     }
 
-    /* Scalloped Mughal Arch Frame Container */
+    /* Scalloped Mughal Arch Frame Container with protected bottom clearance for Nav */
     .mughal-card-inner {
       position: relative;
       width: 100%;
@@ -322,23 +316,28 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.75rem 1.4rem 3.8rem;
+      padding: 1.4rem 1.25rem 4.3rem;
       overflow: hidden;
     }
 
-    @media (max-height: 780px) {
+    .mughal-card-inner.page-welcome-inner {
+      padding: 2rem 1.25rem 4.8rem;
+    }
+
+    @media (max-height: 760px) {
       .mughal-card-inner {
-        padding: 1.25rem 1.15rem 3.2rem;
-        transform: scale(0.92);
-        transform-origin: center;
+        padding: 1.15rem 1.1rem 4rem;
+      }
+      .mughal-card-inner.page-welcome-inner {
+        padding: 1.75rem 1.1rem 4.5rem;
       }
     }
 
     .mughal-border-svg {
       position: absolute;
-      inset: 10px;
-      width: calc(100% - 20px);
-      height: calc(100% - 20px);
+      inset: 7px;
+      width: calc(100% - 14px);
+      height: calc(100% - 14px);
       pointer-events: none;
     }
 
@@ -361,7 +360,7 @@
 
     .baraat-horse-crest {
       display: block;
-      margin: 0 auto 0.35rem;
+      margin: 0 auto 0.25rem;
       color: var(--ink);
       animation: gentleFloat 4s ease-in-out infinite;
     }
@@ -475,17 +474,17 @@
         type="button"
         aria-label="Play / Pause Music"
         title="Play / Pause Music"
-        class="absolute top-3.5 right-3.5 z-50 w-9 h-9 rounded-full border border-brass/50 bg-paper flex items-center justify-center shadow-sm hover:border-vermilion transition-colors duration-300 focus:outline-none focus:ring-1 focus:ring-brass"
+        class="absolute top-3 right-3 z-50 w-8 h-8 rounded-full border border-brass/50 bg-paper flex items-center justify-center shadow-sm hover:border-vermilion transition-colors duration-300 focus:outline-none focus:ring-1 focus:ring-brass"
       >
-        <svg id="musicIconPaused" class="w-4 h-4 text-vermilion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg id="musicIconPaused" class="w-3.5 h-3.5 text-vermilion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 18V5l12-2v13"></path>
           <circle cx="6" cy="18" r="3"></circle>
           <circle cx="18" cy="16" r="3"></circle>
         </svg>
-        <div id="musicIconPlaying" class="hidden items-end gap-[3px] h-3.5" aria-hidden="true">
-          <span class="eq-bar eq-bar-1 h-2.5"></span>
-          <span class="eq-bar eq-bar-2 h-3.5"></span>
-          <span class="eq-bar eq-bar-3 h-2"></span>
+        <div id="musicIconPlaying" class="hidden items-end gap-[3px] h-3" aria-hidden="true">
+          <span class="eq-bar eq-bar-1 h-2"></span>
+          <span class="eq-bar eq-bar-2 h-3"></span>
+          <span class="eq-bar eq-bar-3 h-1.5"></span>
         </div>
       </button>
 
@@ -498,7 +497,7 @@
           data-page="0"
           aria-label="Page 1: Welcome"
         >
-          <div class="mughal-card-inner text-center">
+          <div class="mughal-card-inner page-welcome-inner text-center">
             <!-- Fine-Line Scalloped Mughal Arch Border -->
             <svg class="mughal-border-svg" viewBox="0 0 360 660" preserveAspectRatio="none" fill="none" aria-hidden="true">
               <path
@@ -516,7 +515,7 @@
             </svg>
 
             <!-- Delicate Marigold Garland (Toran) at Top -->
-            <svg class="toran-sway absolute top-2.5 left-1/2 -translate-x-1/2 w-[235px] h-12 pointer-events-none" viewBox="0 0 260 60" fill="none" aria-hidden="true">
+            <svg class="toran-sway absolute top-2 left-1/2 -translate-x-1/2 w-[215px] h-11 pointer-events-none" viewBox="0 0 260 60" fill="none" aria-hidden="true">
               <path d="M12 8 Q72 34 130 16 Q188 34 248 8" stroke="#B88A44" stroke-width="0.9" stroke-opacity="0.75" />
               <path d="M44 21 Q38 30 44 35 Q50 30 44 21 Z" stroke="#B88A44" stroke-width="0.8" fill="#FCF8F1" />
               <path d="M88 24 Q82 33 88 38 Q94 33 88 24 Z" stroke="#B88A44" stroke-width="0.8" fill="#FCF8F1" />
@@ -534,9 +533,9 @@
             </svg>
 
             <!-- S & S Monogram with Lotus Crown + Delicate Birds -->
-            <div class="reveal delay-1 mt-5 mb-2.5 flex items-center justify-center gap-3">
+            <div class="reveal delay-1 mt-3 mb-2 flex items-center justify-center gap-2.5">
               <!-- Left Perched Bird -->
-              <svg class="w-8 h-6 text-brass" viewBox="0 0 44 32" fill="none" aria-hidden="true">
+              <svg class="w-7 h-5 text-brass" viewBox="0 0 44 32" fill="none" aria-hidden="true">
                 <path d="M4 26 Q18 22 36 25" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" />
                 <path d="M16 22 C16 14 23 11 28 13 C31 14 33 12 34 11 C33 14 31 16 29 17 C27 21 22 23 16 22 Z" stroke="#B54D3C" stroke-width="1" fill="#FCF8F1" />
                 <path d="M16 22 L9 25 L13 20" stroke="#B54D3C" stroke-width="0.9" />
@@ -545,22 +544,22 @@
 
               <!-- Lotus + Monogram -->
               <div class="flex flex-col items-center">
-                <svg class="w-9 h-5 mb-1" viewBox="0 0 48 26" fill="none" aria-hidden="true">
+                <svg class="w-8 h-4 mb-1" viewBox="0 0 48 26" fill="none" aria-hidden="true">
                   <path d="M24 3 C21 10 21 16 24 21 C27 16 27 10 24 3 Z" stroke="#B54D3C" stroke-width="1" fill="#D98A32" fill-opacity="0.16" />
                   <path d="M24 21 C18 16 14 10 13 6 C18 9 21 14 24 21 Z" stroke="#B88A44" stroke-width="0.9" />
                   <path d="M24 21 C30 16 34 10 35 6 C30 9 27 14 24 21 Z" stroke="#B88A44" stroke-width="0.9" />
                   <path d="M24 21 C15 20 9 17 6 13 C12 14 18 17 24 21 Z" stroke="#B88A44" stroke-width="0.8" />
                   <path d="M24 21 C33 20 39 17 42 13 C36 14 30 17 24 21 Z" stroke="#B88A44" stroke-width="0.8" />
                 </svg>
-                <div class="w-14 h-14 rounded-full border border-brass/55 flex items-center justify-center bg-paper">
-                  <span class="font-display text-sm tracking-[0.14em] text-ink">
-                    S<span class="font-serif italic text-vermilion mx-0.5 text-base">&amp;</span>S
+                <div class="w-12 h-12 rounded-full border border-brass/55 flex items-center justify-center bg-paper">
+                  <span class="font-display text-xs tracking-[0.14em] text-ink">
+                    S<span class="font-serif italic text-vermilion mx-0.5 text-sm">&amp;</span>S
                   </span>
                 </div>
               </div>
 
               <!-- Right Perched Bird (Mirrored) -->
-              <svg class="w-8 h-6 text-brass -scale-x-100" viewBox="0 0 44 32" fill="none" aria-hidden="true">
+              <svg class="w-7 h-5 text-brass -scale-x-100" viewBox="0 0 44 32" fill="none" aria-hidden="true">
                 <path d="M4 26 Q18 22 36 25" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" />
                 <path d="M16 22 C16 14 23 11 28 13 C31 14 33 12 34 11 C33 14 31 16 29 17 C27 21 22 23 16 22 Z" stroke="#B54D3C" stroke-width="1" fill="#FCF8F1" />
                 <path d="M16 22 L9 25 L13 20" stroke="#B54D3C" stroke-width="0.9" />
@@ -569,31 +568,31 @@
             </div>
 
             <!-- Save the Date Label -->
-            <p class="reveal delay-2 font-display text-[10px] uppercase tracking-[0.34em] text-vermilion font-medium mb-2">
+            <p class="reveal delay-2 font-display text-[9.5px] uppercase tracking-[0.34em] text-vermilion font-medium mb-1.5">
               Save the Date
             </p>
 
             <!-- Couple Names -->
-            <h1 id="coupleNamesHeading" class="reveal delay-3 font-serif text-[2.35rem] leading-[1.04] font-light text-ink tracking-wide mb-2">
+            <h1 id="coupleNamesHeading" class="reveal delay-3 font-serif text-[2.15rem] leading-[1.02] font-light text-ink tracking-wide mb-1.5">
               Sai
-              <span class="block italic text-brass text-2xl my-0.5 font-light">&amp;</span>
+              <span class="block italic text-brass text-xl my-0.5 font-light">&amp;</span>
               Sharmistha
             </h1>
 
             <!-- Joyful Announcement -->
-            <p class="reveal delay-4 font-serif text-[1.1rem] leading-snug text-vermilion/90 italic font-normal mb-2">
+            <p class="reveal delay-4 font-serif text-[1.02rem] leading-snug text-vermilion/90 italic font-normal mb-1.5">
               are getting married!!
             </p>
 
             <!-- Invitation Copy -->
-            <p class="reveal delay-5 font-serif text-[1.02rem] leading-relaxed text-inkMuted max-w-[255px] italic font-light mb-3">
+            <p class="reveal delay-5 font-serif text-[0.96rem] leading-relaxed text-inkMuted max-w-[235px] italic font-light mb-2.5">
               Together with our families, we joyfully invite you to celebrate the beginning of our forever.
             </p>
 
             <!-- Pair of Fine-Line Ceremonial Indian Elephants -->
-            <div class="reveal delay-6 flex items-center justify-center gap-4 mt-0.5 mb-2" aria-hidden="true">
+            <div class="reveal delay-6 flex items-center justify-center gap-3.5" aria-hidden="true">
               <!-- Left Elephant -->
-              <svg class="w-14 h-10" viewBox="0 0 76 52" fill="none">
+              <svg class="w-12 h-8" viewBox="0 0 76 52" fill="none">
                 <path d="M14 40 L14 26 C14 16 22 11 34 11 C44 11 50 15 53 20 C57 20 60 22 60 26 C60 31 58 34 62 36 C64 37 66 36 67 34" stroke="#B88A44" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M52 25 C50 29 50 35 50 42 M43 34 L43 42 M26 34 L26 42 M18 33 L18 42" stroke="#B88A44" stroke-width="1.2" stroke-linecap="round" />
                 <path d="M18 33 Q34 35 43 34" stroke="#B88A44" stroke-width="1.1" />
@@ -607,7 +606,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-marigold/70"></span>
 
               <!-- Right Elephant (Mirrored) -->
-              <svg class="w-14 h-10 -scale-x-100" viewBox="0 0 76 52" fill="none">
+              <svg class="w-12 h-8 -scale-x-100" viewBox="0 0 76 52" fill="none">
                 <path d="M14 40 L14 26 C14 16 22 11 34 11 C44 11 50 15 53 20 C57 20 60 22 60 26 C60 31 58 34 62 36 C64 37 66 36 67 34" stroke="#B88A44" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M52 25 C50 29 50 35 50 42 M43 34 L43 42 M26 34 L26 42 M18 33 L18 42" stroke="#B88A44" stroke-width="1.2" stroke-linecap="round" />
                 <path d="M18 33 Q34 35 43 34" stroke="#B88A44" stroke-width="1.1" />
@@ -619,10 +618,10 @@
               </svg>
             </div>
 
-            <!-- Subtle Swipe Prompt -->
-            <div class="reveal delay-6 flex items-center justify-center gap-1.5 text-brass mt-1">
-              <span class="font-sans text-[9px] uppercase tracking-[0.26em]">Swipe to open</span>
-              <svg class="w-3.5 h-3.5 swipe-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Anchored Swipe Prompt cleanly tucked right above bottom nav -->
+            <div class="reveal delay-6 absolute bottom-11 left-0 right-0 flex items-center justify-center gap-1.5 text-brass pointer-events-none">
+              <span class="font-sans text-[8.5px] uppercase tracking-[0.26em]">Swipe to open</span>
+              <svg class="w-3 h-3 swipe-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14"></path>
                 <path d="m13 6 6 6-6 6"></path>
               </svg>
@@ -654,8 +653,8 @@
             </svg>
 
             <!-- Baraat Ceremonial Horse (Ghodi) Crest -->
-            <div class="reveal delay-1 mb-1" aria-hidden="true">
-              <svg class="baraat-horse-crest w-36 h-[76px]" viewBox="0 0 200 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <div class="reveal delay-1 mb-0.5" aria-hidden="true">
+              <svg class="baraat-horse-crest w-32 h-[66px]" viewBox="0 0 200 105" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <line x1="14" y1="58" x2="32" y2="58" stroke="#B88A44" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
                 <circle cx="12" cy="58" r="1.2" fill="#B88A44" opacity="0.6"/>
                 <line x1="168" y1="58" x2="186" y2="58" stroke="#B88A44" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
@@ -700,30 +699,30 @@
             </div>
 
             <!-- Section Eyebrow -->
-            <p class="reveal delay-1 font-display text-[10px] uppercase tracking-[0.34em] text-vermilion font-medium mb-4">
+            <p class="reveal delay-1 font-display text-[9.5px] uppercase tracking-[0.34em] text-vermilion font-medium mb-3">
               Baraat and Shaadi
             </p>
 
             <!-- Date Block -->
-            <div class="reveal delay-2 mb-3.5">
-              <p class="font-sans text-[9px] uppercase tracking-[0.28em] text-inkMuted mb-1">
+            <div class="reveal delay-2 mb-2.5">
+              <p class="font-sans text-[8.5px] uppercase tracking-[0.28em] text-inkMuted mb-1">
                 When
               </p>
-              <h2 id="baraatDateText" class="font-serif text-[1.8rem] leading-snug font-light text-ink">
+              <h2 id="baraatDateText" class="font-serif text-[1.65rem] leading-snug font-light text-ink">
                 Thursday, 28 January
               </h2>
-              <p id="baraatYearText" class="font-serif text-xl italic text-brass font-light">
+              <p id="baraatYearText" class="font-serif text-lg italic text-brass font-light">
                 2027
               </p>
-              <p id="baraatTimeText" class="font-sans text-[11px] uppercase tracking-[0.22em] text-inkMuted mt-1.5">
+              <p id="baraatTimeText" class="font-sans text-[10px] uppercase tracking-[0.22em] text-inkMuted mt-1">
                 5:30 PM Onwards
               </p>
             </div>
 
             <!-- Floral Lotus Divider -->
-            <div class="reveal delay-3 flex items-center justify-center gap-3 my-2.5 w-40" aria-hidden="true">
+            <div class="reveal delay-3 flex items-center justify-center gap-3 my-2 w-36" aria-hidden="true">
               <span class="h-px flex-1 bg-brass/40"></span>
-              <svg class="w-6 h-4" viewBox="0 0 36 22" fill="none">
+              <svg class="w-5 h-3.5" viewBox="0 0 36 22" fill="none">
                 <path d="M18 3 C15.5 9 15.5 14 18 18 C20.5 14 20.5 9 18 3 Z" stroke="#B54D3C" stroke-width="0.9" fill="#D98A32" fill-opacity="0.18" />
                 <path d="M18 18 C13 14 9 10 8 7 C12 9 15 13 18 18 Z" stroke="#B88A44" stroke-width="0.85" />
                 <path d="M18 18 C23 14 27 10 28 7 C24 9 21 13 18 18 Z" stroke="#B88A44" stroke-width="0.85" />
@@ -732,14 +731,14 @@
             </div>
 
             <!-- Venue Block -->
-            <div class="reveal delay-4 mt-2.5 mb-5">
-              <p class="font-sans text-[9px] uppercase tracking-[0.28em] text-inkMuted mb-1">
+            <div class="reveal delay-4 mt-2 mb-4">
+              <p class="font-sans text-[8.5px] uppercase tracking-[0.28em] text-inkMuted mb-1">
                 Where
               </p>
-              <h3 id="baraatVenueText" class="font-serif text-[1.75rem] leading-snug font-light text-ink">
+              <h3 id="baraatVenueText" class="font-serif text-[1.6rem] leading-snug font-light text-ink">
                 M.Rampur
               </h3>
-              <p id="baraatCityText" class="font-sans text-[11px] uppercase tracking-[0.24em] text-inkMuted mt-1">
+              <p id="baraatCityText" class="font-sans text-[10px] uppercase tracking-[0.24em] text-inkMuted mt-0.5">
                 Kalahandi, India
               </p>
             </div>
@@ -751,7 +750,7 @@
                 href="https://maps.google.com/?q=M.Rampur+Kalahandi+Odisha"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-brass/55 bg-paperWarm/50 font-sans text-[10px] uppercase tracking-[0.24em] text-ink hover:border-vermilion hover:text-vermilion transition-colors duration-300"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brass/55 bg-paperWarm/50 font-sans text-[9.5px] uppercase tracking-[0.24em] text-ink hover:border-vermilion hover:text-vermilion transition-colors duration-300"
               >
                 <svg class="w-3.5 h-3.5 text-vermilion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
@@ -787,25 +786,21 @@
             </svg>
 
             <!-- Bespoke Fine-Line Palace Jharokha with Fairy Lights Crest -->
-            <div class="reveal delay-1 mb-1.5" aria-hidden="true">
-              <svg class="w-40 h-[84px] mx-auto" viewBox="0 0 210 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Evening 4-Point Starlight Sparkles Outside Pavilion -->
+            <div class="reveal delay-1 mb-1" aria-hidden="true">
+              <svg class="w-36 h-[74px] mx-auto" viewBox="0 0 210 112" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path class="evening-star-1" d="M30 26 Q30 30 26 30 Q30 30 30 34 Q30 30 34 30 Q30 30 30 26 Z" fill="#B88A44" />
                 <path class="evening-star-2" d="M180 24 Q180 28 176 28 Q180 28 180 32 Q180 28 184 28 Q180 28 180 24 Z" fill="#B88A44" />
                 <path class="evening-star-2" d="M44 54 Q44 56.5 41.5 56.5 Q44 56.5 44 59 Q44 56.5 46.5 56.5 Q44 56.5 44 54 Z" fill="#D98A32" />
                 <circle class="evening-star-1" cx="168" cy="52" r="1.1" fill="#B88A44" />
 
-                <!-- Domed Chhatri Cupola & Kalash Finial -->
                 <line x1="105" y1="6" x2="105" y2="12" stroke="#B88A44" stroke-width="0.95" stroke-linecap="round" />
                 <circle cx="105" cy="11.5" r="1.5" fill="#D98A32" stroke="#B54D3C" stroke-width="0.7" />
                 <path d="M84 28 C84 18 93 13 105 13 C117 13 126 18 126 28" stroke="#2E1E1B" stroke-width="1.15" fill="#FCF8F1" />
                 <path d="M105 13 L105 28 M95 15 Q94 21 94 28 M115 15 Q116 21 116 28" stroke="#B88A44" stroke-width="0.65" stroke-opacity="0.7" />
 
-                <!-- Gently Curved Overhanging Eaves (Chhajja) -->
                 <path d="M58 34 Q66 28 78 28 L132 28 Q144 28 152 34 L147 36 L63 36 Z" stroke="#2E1E1B" stroke-width="1.1" fill="#F4ECE0" stroke-linejoin="round" />
                 <line x1="65" y1="32" x2="145" y2="32" stroke="#B88A44" stroke-width="0.7" stroke-opacity="0.8" />
 
-                <!-- Fairy Lights String 1: Draped Along Roofline Eave -->
                 <path d="M60 35 Q82 42 105 37 Q128 42 150 35" stroke="#B88A44" stroke-width="0.7" stroke-opacity="0.85" />
                 <g class="fairy-bulb-1">
                   <circle cx="72" cy="38.5" r="3.2" fill="#D98A32" fill-opacity="0.22" />
@@ -828,16 +823,13 @@
                   <circle cx="138" cy="38.5" r="1.35" fill="#D98A32" />
                 </g>
 
-                <!-- Slender Paired Pillars -->
                 <line x1="68" y1="36" x2="68" y2="78" stroke="#2E1E1B" stroke-width="1.15" />
                 <line x1="72.5" y1="36" x2="72.5" y2="78" stroke="#B88A44" stroke-width="0.85" />
                 <line x1="137.5" y1="36" x2="137.5" y2="78" stroke="#B88A44" stroke-width="0.85" />
                 <line x1="142" y1="36" x2="142" y2="78" stroke="#2E1E1B" stroke-width="1.15" />
 
-                <!-- Scalloped Multi-Foil Cusped Arch Opening -->
                 <path d="M72.5 54 Q76 47 83 47 Q88 41 96 42 Q101 37 105 35 Q109 37 114 42 Q122 41 127 47 Q134 47 137.5 54" stroke="#B54D3C" stroke-width="1.05" fill="none" stroke-linecap="round" />
 
-                <!-- Fairy Lights String 2: Gracefully Swooping Inside Arch -->
                 <path d="M73 53 Q105 64 137 53" stroke="#B88A44" stroke-width="0.65" stroke-opacity="0.75" />
                 <g class="fairy-bulb-2">
                   <circle cx="85" cy="56.8" r="3" fill="#D98A32" fill-opacity="0.22" />
@@ -852,46 +844,43 @@
                   <circle cx="125" cy="56.8" r="1.25" fill="#D98A32" />
                 </g>
 
-                <!-- Carved Balustrade / Balcony Base -->
                 <rect x="63" y="78" width="84" height="10" rx="1.5" stroke="#2E1E1B" stroke-width="1.1" fill="#FCF8F1" />
                 <path d="M73 83 L77 80 L81 83 L77 86 Z M89 83 L93 80 L97 83 L93 86 Z M101 83 L105 80 L109 83 L105 86 Z M113 83 L117 80 L121 83 L117 86 Z M129 83 L133 80 L137 83 L133 86 Z" stroke="#B88A44" stroke-width="0.75" fill="#D98A32" fill-opacity="0.14" />
 
-                <!-- Decorative Lotus Brackets Beneath Balcony -->
                 <path d="M68 88 Q74 96 82 96 L128 96 Q136 96 142 88" stroke="#2E1E1B" stroke-width="1" fill="#F4ECE0" />
                 <path d="M84 88 Q84 94 79 95 M105 88 L105 98 M126 88 Q126 94 131 95" stroke="#B88A44" stroke-width="0.85" />
                 <path d="M105 97 C103 99.5 103 102 105 103.5 C107 102 107 99.5 105 97 Z" fill="#B54D3C" fill-opacity="0.75" />
 
-                <!-- Subtle Side Hairlines -->
                 <line x1="30" y1="88" x2="56" y2="88" stroke="#B88A44" stroke-width="0.75" opacity="0.5" />
                 <line x1="154" y1="88" x2="180" y2="88" stroke="#B88A44" stroke-width="0.75" opacity="0.5" />
               </svg>
             </div>
 
             <!-- Section Eyebrow -->
-            <p class="reveal delay-1 font-display text-[10px] uppercase tracking-[0.34em] text-vermilion font-medium mb-4">
+            <p class="reveal delay-1 font-display text-[9.5px] uppercase tracking-[0.34em] text-vermilion font-medium mb-3">
               The Reception
             </p>
 
             <!-- Date Block -->
-            <div class="reveal delay-2 mb-3.5">
-              <p class="font-sans text-[9px] uppercase tracking-[0.28em] text-inkMuted mb-1">
+            <div class="reveal delay-2 mb-2.5">
+              <p class="font-sans text-[8.5px] uppercase tracking-[0.28em] text-inkMuted mb-1">
                 When
               </p>
-              <h2 id="receptionDateText" class="font-serif text-[1.8rem] leading-snug font-light text-ink">
+              <h2 id="receptionDateText" class="font-serif text-[1.65rem] leading-snug font-light text-ink">
                 Friday, 29 January
               </h2>
-              <p id="receptionYearText" class="font-serif text-xl italic text-brass font-light">
+              <p id="receptionYearText" class="font-serif text-lg italic text-brass font-light">
                 2027
               </p>
-              <p id="receptionTimeText" class="font-sans text-[11px] uppercase tracking-[0.22em] text-inkMuted mt-1.5">
+              <p id="receptionTimeText" class="font-sans text-[10px] uppercase tracking-[0.22em] text-inkMuted mt-1">
                 7:30 PM Onwards
               </p>
             </div>
 
             <!-- Floral Lotus Divider -->
-            <div class="reveal delay-3 flex items-center justify-center gap-3 my-2.5 w-40" aria-hidden="true">
+            <div class="reveal delay-3 flex items-center justify-center gap-3 my-2 w-36" aria-hidden="true">
               <span class="h-px flex-1 bg-brass/40"></span>
-              <svg class="w-6 h-4" viewBox="0 0 36 22" fill="none">
+              <svg class="w-5 h-3.5" viewBox="0 0 36 22" fill="none">
                 <path d="M18 3 C15.5 9 15.5 14 18 18 C20.5 14 20.5 9 18 3 Z" stroke="#B54D3C" stroke-width="0.9" fill="#D98A32" fill-opacity="0.18" />
                 <path d="M18 18 C13 14 9 10 8 7 C12 9 15 13 18 18 Z" stroke="#B88A44" stroke-width="0.85" />
                 <path d="M18 18 C23 14 27 10 28 7 C24 9 21 13 18 18 Z" stroke="#B88A44" stroke-width="0.85" />
@@ -900,14 +889,14 @@
             </div>
 
             <!-- Venue Block -->
-            <div class="reveal delay-4 mt-2.5 mb-5">
-              <p class="font-sans text-[9px] uppercase tracking-[0.28em] text-inkMuted mb-1">
+            <div class="reveal delay-4 mt-2 mb-4">
+              <p class="font-sans text-[8.5px] uppercase tracking-[0.28em] text-inkMuted mb-1">
                 Where
               </p>
-              <h3 id="receptionVenueText" class="font-serif text-[1.75rem] leading-snug font-light text-ink">
+              <h3 id="receptionVenueText" class="font-serif text-[1.55rem] leading-snug font-light text-ink">
                 Community Hall, Muniguda
               </h3>
-              <p id="receptionCityText" class="font-sans text-[11px] uppercase tracking-[0.24em] text-inkMuted mt-1">
+              <p id="receptionCityText" class="font-sans text-[10px] uppercase tracking-[0.24em] text-inkMuted mt-0.5">
                 Rayagada, India
               </p>
             </div>
@@ -919,7 +908,7 @@
                 href="https://maps.app.goo.gl/LCdbbTPdcDimNQLBA"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-brass/55 bg-paperWarm/50 font-sans text-[10px] uppercase tracking-[0.24em] text-ink hover:border-vermilion hover:text-vermilion transition-colors duration-300"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brass/55 bg-paperWarm/50 font-sans text-[9.5px] uppercase tracking-[0.24em] text-ink hover:border-vermilion hover:text-vermilion transition-colors duration-300"
               >
                 <svg class="w-3.5 h-3.5 text-vermilion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
@@ -955,8 +944,8 @@
             </svg>
 
             <!-- Delicate Lovebirds & Lotus Vine Crest -->
-            <div class="reveal delay-1 mb-3.5" aria-hidden="true">
-              <svg class="w-36 h-12 mx-auto" viewBox="0 0 150 48" fill="none">
+            <div class="reveal delay-1 mb-2.5" aria-hidden="true">
+              <svg class="w-32 h-11 mx-auto" viewBox="0 0 150 48" fill="none">
                 <path d="M12 36 Q48 28 75 34 Q102 28 138 36" stroke="#B88A44" stroke-width="0.9" stroke-opacity="0.7" />
                 <path d="M75 18 C72.5 23 72.5 28 75 32 C77.5 28 77.5 23 75 18 Z" stroke="#B54D3C" stroke-width="0.95" fill="#D98A32" fill-opacity="0.2" />
                 <path d="M75 32 C70 28 67 24 66 21 C70 23 72.5 27 75 32 Z" stroke="#B88A44" stroke-width="0.85" />
@@ -971,43 +960,43 @@
             </div>
 
             <!-- Section Eyebrow -->
-            <p class="reveal delay-1 font-display text-[10px] uppercase tracking-[0.34em] text-vermilion font-medium mb-2">
+            <p class="reveal delay-1 font-display text-[9.5px] uppercase tracking-[0.34em] text-vermilion font-medium mb-1.5">
               Counting Down
             </p>
 
-            <h2 class="reveal delay-2 font-serif text-[1.9rem] italic font-light text-ink mb-6">
+            <h2 class="reveal delay-2 font-serif text-[1.75rem] italic font-light text-ink mb-5">
               To Our Next Chapter
             </h2>
 
             <!-- Editorial Countdown Grid -->
             <div
-              class="reveal delay-3 w-full max-w-[280px] grid grid-cols-4 border-y border-brass/40 py-4 mb-7"
+              class="reveal delay-3 w-full max-w-[260px] grid grid-cols-4 border-y border-brass/40 py-3.5 mb-5"
               aria-live="polite"
             >
               <div class="flex flex-col items-center border-r border-brass/25 px-1">
-                <span id="cdDays" class="font-serif text-[1.85rem] leading-none font-light text-ink">00</span>
-                <span class="font-sans text-[8px] uppercase tracking-[0.2em] text-inkMuted mt-2">Days</span>
+                <span id="cdDays" class="font-serif text-[1.7rem] leading-none font-light text-ink">00</span>
+                <span class="font-sans text-[7.5px] uppercase tracking-[0.2em] text-inkMuted mt-1.5">Days</span>
               </div>
               <div class="flex flex-col items-center border-r border-brass/25 px-1">
-                <span id="cdHours" class="font-serif text-[1.85rem] leading-none font-light text-ink">00</span>
-                <span class="font-sans text-[8px] uppercase tracking-[0.2em] text-inkMuted mt-2">Hours</span>
+                <span id="cdHours" class="font-serif text-[1.7rem] leading-none font-light text-ink">00</span>
+                <span class="font-sans text-[7.5px] uppercase tracking-[0.2em] text-inkMuted mt-1.5">Hours</span>
               </div>
               <div class="flex flex-col items-center border-r border-brass/25 px-1">
-                <span id="cdMinutes" class="font-serif text-[1.85rem] leading-none font-light text-ink">00</span>
-                <span class="font-sans text-[8px] uppercase tracking-[0.2em] text-inkMuted mt-2">Mins</span>
+                <span id="cdMinutes" class="font-serif text-[1.7rem] leading-none font-light text-ink">00</span>
+                <span class="font-sans text-[7.5px] uppercase tracking-[0.2em] text-inkMuted mt-1.5">Mins</span>
               </div>
               <div class="flex flex-col items-center px-1">
-                <span id="cdSeconds" class="font-serif text-[1.85rem] leading-none font-light text-vermilion">00</span>
-                <span class="font-sans text-[8px] uppercase tracking-[0.2em] text-inkMuted mt-2">Secs</span>
+                <span id="cdSeconds" class="font-serif text-[1.7rem] leading-none font-light text-vermilion">00</span>
+                <span class="font-sans text-[7.5px] uppercase tracking-[0.2em] text-inkMuted mt-1.5">Secs</span>
               </div>
             </div>
 
             <!-- Save to Calendar Primary Button -->
-            <div class="reveal delay-4 mb-7">
+            <div class="reveal delay-4 mb-5">
               <button
                 id="openCalendarSheetBtn"
                 type="button"
-                class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-ink bg-ink text-paper font-sans text-[10px] uppercase tracking-[0.24em] hover:bg-vermilion hover:border-vermilion transition-all duration-300 shadow-sm focus:outline-none focus:ring-1 focus:ring-brass"
+                class="group inline-flex items-center gap-2 px-6 py-3 rounded-full border border-ink bg-ink text-paper font-sans text-[9.5px] uppercase tracking-[0.24em] hover:bg-vermilion hover:border-vermilion transition-all duration-300 shadow-sm focus:outline-none focus:ring-1 focus:ring-brass"
               >
                 <svg class="w-3.5 h-3.5 text-brassLight group-hover:text-paper transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
@@ -1021,8 +1010,8 @@
 
             <!-- Closing Note -->
             <div class="reveal delay-5">
-              <div class="w-8 h-px bg-brass/45 mx-auto mb-3"></div>
-              <p class="font-serif text-[1.05rem] italic text-inkMuted font-light">
+              <div class="w-7 h-px bg-brass/45 mx-auto mb-2.5"></div>
+              <p class="font-serif text-[0.98rem] italic text-inkMuted font-light">
                 Formal invitation to follow.
               </p>
             </div>
@@ -1030,30 +1019,30 @@
         </section>
       </div>
 
-      <!-- Bottom Navigation Bar (4 Pages) -->
+      <!-- Bottom Navigation Bar (Lowered cleanly to bottom-2) -->
       <nav
-        class="absolute bottom-4 left-0 right-0 z-40 px-6 flex items-center justify-between pointer-events-none"
+        class="absolute bottom-2 left-0 right-0 z-40 px-5 flex items-center justify-between pointer-events-none"
         aria-label="Page navigation"
       >
         <button
           id="prevBtn"
           type="button"
           aria-label="Previous page"
-          class="pointer-events-auto w-9 h-9 rounded-full flex items-center justify-center text-inkMuted hover:text-vermilion disabled:opacity-20 transition-all duration-300 focus:outline-none"
+          class="pointer-events-auto w-7 h-7 rounded-full flex items-center justify-center text-inkMuted hover:text-vermilion disabled:opacity-20 transition-all duration-300 focus:outline-none"
         >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="m15 18-6-6 6-6"></path>
           </svg>
         </button>
 
-        <div class="flex flex-col items-center gap-1.5">
-          <div class="flex items-center gap-2" id="pageDots" aria-hidden="true">
-            <span class="h-[2px] w-5 bg-vermilion transition-all duration-300 rounded-full"></span>
-            <span class="h-[2px] w-2 bg-brass/40 transition-all duration-300 rounded-full"></span>
-            <span class="h-[2px] w-2 bg-brass/40 transition-all duration-300 rounded-full"></span>
-            <span class="h-[2px] w-2 bg-brass/40 transition-all duration-300 rounded-full"></span>
+        <div class="flex flex-col items-center gap-1">
+          <div class="flex items-center gap-1.5" id="pageDots" aria-hidden="true">
+            <span class="h-[2px] w-4 bg-vermilion transition-all duration-300 rounded-full"></span>
+            <span class="h-[2px] w-1.5 bg-brass/40 transition-all duration-300 rounded-full"></span>
+            <span class="h-[2px] w-1.5 bg-brass/40 transition-all duration-300 rounded-full"></span>
+            <span class="h-[2px] w-1.5 bg-brass/40 transition-all duration-300 rounded-full"></span>
           </div>
-          <span id="pageCounter" class="font-display text-[9px] tracking-[0.26em] text-inkMuted">
+          <span id="pageCounter" class="font-display text-[8px] tracking-[0.26em] text-inkMuted leading-none">
             01 / 04
           </span>
         </div>
@@ -1062,9 +1051,9 @@
           id="nextBtn"
           type="button"
           aria-label="Next page"
-          class="pointer-events-auto w-9 h-9 rounded-full flex items-center justify-center text-inkMuted hover:text-vermilion disabled:opacity-20 transition-all duration-300 focus:outline-none"
+          class="pointer-events-auto w-7 h-7 rounded-full flex items-center justify-center text-inkMuted hover:text-vermilion disabled:opacity-20 transition-all duration-300 focus:outline-none"
         >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="m9 18 6-6-6-6"></path>
           </svg>
         </button>
@@ -1152,7 +1141,7 @@
       <!-- Subtle Toast Notification -->
       <div
         id="toast"
-        class="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ink/90 text-paper font-sans text-[10px] uppercase tracking-[0.2em] opacity-0 transition-opacity duration-300 whitespace-nowrap"
+        class="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ink/90 text-paper font-sans text-[10px] uppercase tracking-[0.2em] opacity-0 transition-opacity duration-300 whitespace-nowrap"
         role="status"
       >
         Calendar file saved
@@ -1169,7 +1158,6 @@
          ===================================================================== */
       const EVENT_CONFIG = {
         coupleNames: 'Sai & Sharmistha',
-        // Optional: paste an MP3 URL here to use your own recording instead of the built-in Violin "La Vie en Rose"
         customAudioUrl: 'untill_i_found_you.mp3',
 
         baraat: {
@@ -1195,11 +1183,6 @@
         },
       };
 
-      /* =====================================================================
-         COUPLE_PHOTOS: Replace `url: ''` with your own image URLs or local
-         filenames (e.g. 'photos/pic1.jpg') to display your real photos in the
-         flowing Photo Booth strips! Empty URLs render romantic editorial art.
-         ===================================================================== */
       const COUPLE_PHOTOS = [
         { url: './photos/pic1.jpeg', caption: 'S&S ’26', frameNo: '01', theme: 'sunset' },
         { url: './photos/pic2.jpeg', caption: 'FOREVER', frameNo: '02', theme: 'marigold' },
@@ -1348,11 +1331,11 @@
 
         pageDots.forEach((dot, idx) => {
           if (idx === currentPage) {
-            dot.classList.remove('w-2', 'bg-brass/40');
-            dot.classList.add('w-5', 'bg-vermilion');
+            dot.classList.remove('w-1.5', 'bg-brass/40');
+            dot.classList.add('w-4', 'bg-vermilion');
           } else {
-            dot.classList.remove('w-5', 'bg-vermilion');
-            dot.classList.add('w-2', 'bg-brass/40');
+            dot.classList.remove('w-4', 'bg-vermilion');
+            dot.classList.add('w-1.5', 'bg-brass/40');
           }
         });
       }
@@ -1367,15 +1350,12 @@
         const turningPage = isForward ? pages[currentPage] : pages[targetIndex];
         const revealedPage = isForward ? pages[targetIndex] : pages[currentPage];
 
-        // Keep ONLY the turning page and the page underneath visible during the 1250ms flip
         pages.forEach((p) => p.classList.remove('is-turning', 'is-revealed'));
         turningPage.classList.add('is-turning');
         revealedPage.classList.add('is-revealed');
 
-        // Force reflow so the browser always animates smoothly from the starting angle
         void turningPage.offsetWidth;
 
-        // Trigger the 3D rotation
         if (isForward) {
           turningPage.classList.remove('active-page');
           turningPage.classList.add('flipped');
@@ -1390,11 +1370,11 @@
         nextBtn.disabled = currentPage === totalPages - 1;
         pageDots.forEach((dot, idx) => {
           if (idx === currentPage) {
-            dot.classList.remove('w-2', 'bg-brass/40');
-            dot.classList.add('w-5', 'bg-vermilion');
+            dot.classList.remove('w-1.5', 'bg-brass/40');
+            dot.classList.add('w-4', 'bg-vermilion');
           } else {
-            dot.classList.remove('w-5', 'bg-vermilion');
-            dot.classList.add('w-2', 'bg-brass/40');
+            dot.classList.remove('w-4', 'bg-vermilion');
+            dot.classList.add('w-1.5', 'bg-brass/40');
           }
         });
 
