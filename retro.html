@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Save the Date — Sai &amp; Sharmistha</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Retro Bollywood & Concert-Poster Typography: Shrikhand, Archivo Black & Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Shrikhand&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvet: '#2A0812',
+            velvetDeep: '#18040A',
+            velvetLight: '#3F0E1D',
+            cream: '#FDEFD9',
+            creamMuted: '#D9BDA0',
+            marigold: '#F59E0B',
+            marigoldBright: '#FBBF24',
+            rani: '#EC4899',
+            raniDeep: '#D81B60',
+            tealPop: '#2DD4BF',
+            posterInk: '#120307',
+          },
+          fontFamily: {
+            retro: ['"Shrikhand"', 'Georgia', 'cursive'],
+            poster: ['"Archivo Black"', 'Impact', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --velvet: #2A0812;
+      --velvet-deep: #18040A;
+      --cream: #FDEFD9;
+      --marigold: #F59E0B;
+      --rani: #EC4899;
+      --rani-deep: #D81B60;
+      --teal: #2DD4BF;
+      --ink: #120307;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #160409;
+      color: var(--cream);
+      font-family: 'Space Mono', monospace;
+      overscroll-behavior: none;
+    }
+
+    /* =====================================================================
+       FLOWING 35MM RETRO PHOTO BOOTH BACKGROUND
+       ===================================================================== */
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #300A16 0%, #140308 100%);
+    }
+
+    .photobooth-bg {
+      position: fixed;
+      inset: -16px;
+      z-index: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 0 8px;
+      opacity: 0.88;
+      filter: contrast(1.04) saturate(1.08);
+      pointer-events: none;
+      transform: rotate(-2deg) scale(1.04);
+    }
+
+    @media (min-width: 640px) {
+      .photobooth-bg {
+        gap: 22px;
+        padding: 0 28px;
+      }
+    }
+
+    .booth-column {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .booth-track {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      will-change: transform;
+    }
+
+    @keyframes scrollUp {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    @keyframes scrollDown {
+      0% { transform: translateY(-50%); }
+      100% { transform: translateY(0); }
+    }
+
+    .track-up-slow { animation: scrollUp 46s linear infinite; }
+    .track-down-med { animation: scrollDown 54s linear infinite; }
+    .track-up-med { animation: scrollUp 50s linear infinite; }
+
+    .booth-strip {
+      background: #FBF1DF;
+      padding: 7px 7px 14px;
+      border-radius: 3px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .booth-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 2px;
+      background: #2A0812;
+    }
+
+    .booth-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .booth-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding: 0 2px;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 7.5px;
+      letter-spacing: 0.1em;
+      color: #3A121E;
+      text-transform: uppercase;
+    }
+
+    .bg-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(24, 4, 10, 0.16) 0%,
+        rgba(16, 2, 7, 0.42) 100%
+      );
+    }
+
+    /* =====================================================================
+       DEEP VELVET MAROON RETRO POSTER CARD SHELL
+       Compact on mobile so scrolling photos stay clearly visible on all sides
+       ===================================================================== */
+    .card-shell {
+      position: relative;
+      z-index: 10;
+      width: min(78vw, 345px);
+      height: min(74dvh, 600px);
+      background: radial-gradient(circle at 50% 28%, #3A0D1C 0%, #260610 62%, #18030A 100%);
+      border-radius: 18px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+      box-shadow:
+        0 26px 60px -10px rgba(0, 0, 0, 0.72),
+        0 0 0 2px rgba(245, 158, 11, 0.7),
+        0 0 0 5px rgba(24, 4, 10, 0.85);
+    }
+
+    /* Subtle 35mm Vintage Poster Grain */
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0.075;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Retro 3D Hand-Painted Block Text Shadows */
+    .hero-shadow {
+      text-shadow:
+        2.5px 2.5px 0 #D81B60,
+        5px 5px 0 #120307;
+    }
+
+    .sub-shadow {
+      text-shadow: 2px 2px 0 #120307;
+    }
+
+    .stamp-shadow {
+      box-shadow: 3px 3px 0 #120307;
+    }
+
+    .stamp-shadow-pink {
+      box-shadow: 3px 3px 0 #D81B60;
+    }
+
+    /* =====================================================================
+       ZERO-OVERLAP 3D PAGE-TURN FLIPBOOK ENGINE (1.25s SYMMETRIC)
+       ===================================================================== */
+    .book-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      perspective: 1800px;
+      transform-style: preserve-3d;
+      background-color: #24060F;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 25%, #3B0D1D 0%, #260610 62%, #18030A 100%);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 1.25s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      will-change: transform;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .page::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.35) 0%,
+        rgba(0, 0, 0, 0) 20%,
+        rgba(0, 0, 0, 0) 80%,
+        rgba(0, 0, 0, 0.25) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .page.active-page {
+      transform: rotateY(0deg);
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 30;
+    }
+
+    .page.flipped {
+      transform: rotateY(-178deg);
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .page.upcoming-page {
+      transform: rotateY(0deg);
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .page.is-turning {
+      visibility: visible !important;
+      opacity: 1 !important;
+      z-index: 35 !important;
+      pointer-events: none !important;
+    }
+
+    .page.is-turning::after {
+      opacity: 1;
+    }
+
+    .page.is-revealed {
+      visibility: visible !important;
+      opacity: 1 !important;
+      z-index: 25 !important;
+      pointer-events: none !important;
+    }
+
+    /* Poster Inner Frame with protected bottom clearance for Nav */
+    .poster-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.45rem 1.2rem 4.35rem;
+      overflow: hidden;
+    }
+
+    .poster-inner.page-welcome-inner {
+      padding: 1.65rem 1.2rem 4.85rem;
+    }
+
+    @media (max-height: 760px) {
+      .poster-inner {
+        padding: 1.1rem 1.05rem 4.1rem;
+      }
+      .poster-inner.page-welcome-inner {
+        padding: 1.35rem 1.05rem 4.65rem;
+      }
+    }
+
+    /* Retro Double Poster Frame Border */
+    .poster-frame {
+      position: absolute;
+      inset: 8px;
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    .poster-frame::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px dashed rgba(236, 72, 153, 0.45);
+      border-radius: 8px;
+    }
+
+    /* Ticket Stub Perforation Line */
+    .ticket-divider {
+      width: 100%;
+      border-top: 1.5px dashed rgba(245, 158, 11, 0.5);
+      position: relative;
+    }
+
+    /* Baraat Horse Ceremonial Float */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    .baraat-horse-crest {
+      display: block;
+      margin: 0 auto;
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    /* Reception Palace Jharokha Fairy Lights & Evening Starlight Twinkle */
+    @keyframes fairyTwinkle {
+      0%, 100% { opacity: 0.5; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .fairy-bulb-1 { transform-box: fill-box; transform-origin: center; animation: fairyTwinkle 2.4s ease-in-out infinite; }
+    .fairy-bulb-2 { transform-box: fill-box; transform-origin: center; animation: fairyTwinkle 2.9s ease-in-out 0.6s infinite; }
+    .fairy-bulb-3 { transform-box: fill-box; transform-origin: center; animation: fairyTwinkle 2.2s ease-in-out 1.2s infinite; }
+    .fairy-bulb-4 { transform-box: fill-box; transform-origin: center; animation: fairyTwinkle 2.7s ease-in-out 1.8s infinite; }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    .evening-star-1 { animation: starTwinkle 2.8s ease-in-out infinite; }
+    .evening-star-2 { animation: starTwinkle 2.4s ease-in-out 0.8s infinite; }
+
+    /* Spinning Vinyl Record Music Button */
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-disc {
+      background: repeating-radial-gradient(
+        circle at center,
+        #150409 0px,
+        #150409 2px,
+        #2B0C16 2.5px,
+        #150409 4px
+      );
+    }
+
+    .music-playing .vinyl-disc {
+      animation: vinylSpin 3.2s linear infinite;
+    }
+
+    /* Staggered Poster Reveal Choreography */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page.active-page .reveal,
+    .page.is-revealed .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .page.active-page .delay-1 { transition-delay: 0.05s; }
+    .page.active-page .delay-2 { transition-delay: 0.13s; }
+    .page.active-page .delay-3 { transition-delay: 0.21s; }
+    .page.active-page .delay-4 { transition-delay: 0.29s; }
+    .page.active-page .delay-5 { transition-delay: 0.37s; }
+    .page.active-page .delay-6 { transition-delay: 0.45s; }
+
+    @keyframes swipeNudge {
+      0%, 100% { transform: translateX(0); opacity: 0.7; }
+      50% { transform: translateX(5px); opacity: 1; }
+    }
+
+    .swipe-arrow {
+      animation: swipeNudge 1.9s ease-in-out infinite;
+    }
+
+    /* Retro Faux Barcode */
+    .faux-barcode {
+      height: 14px;
+      width: 96px;
+      opacity: 0.55;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #FDEFD9 0px, #FDEFD9 2px,
+        transparent 2px, transparent 4px,
+        #FDEFD9 4px, #FDEFD9 5px,
+        transparent 5px, transparent 8px,
+        #FDEFD9 8px, #FDEFD9 11px,
+        transparent 11px, transparent 13px
+      );
+    }
+
+    /* Bottom Sheet */
+    .sheet-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .sheet-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-panel {
+      transform: translateY(100%);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sheet-backdrop.open .sheet-panel {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-wrapper">
+    <!-- ==================== FLOWING 35MM PHOTO BOOTH COLLAGE BACKGROUND ==================== -->
+    <div class="photobooth-bg" id="photoboothBg" aria-hidden="true">
+      <div class="booth-column"><div class="booth-track track-up-slow" id="boothTrack0"></div></div>
+      <div class="booth-column"><div class="booth-track track-down-med" id="boothTrack1"></div></div>
+      <div class="booth-column"><div class="booth-track track-up-med" id="boothTrack2"></div></div>
+    </div>
+    <div class="bg-veil" aria-hidden="true"></div>
+
+    <!-- ==================== DEEP VELVET MAROON RETRO POSTER CARD ==================== -->
+    <main class="card-shell" id="cardShell" aria-label="Save the Date Interactive Card">
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <!-- Persistent Spinning Vinyl Music Button (Top-Right) -->
+      <button
+        id="musicBtn"
+        type="button"
+        aria-label="Play / Pause Music"
+        title="Play / Pause Music"
+        class="absolute top-3.5 right-3.5 z-50 w-9 h-9 rounded-full border-2 border-marigold bg-posterInk flex items-center justify-center stamp-shadow hover:scale-105 transition-transform duration-200 focus:outline-none"
+      >
+        <div class="vinyl-disc w-full h-full rounded-full flex items-center justify-center relative">
+          <!-- Vinyl Center Label -->
+          <div class="w-4 h-4 rounded-full bg-raniDeep border border-marigold flex items-center justify-center">
+            <svg id="musicIconPaused" class="w-2.5 h-2.5 text-cream ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <div id="musicIconPlaying" class="hidden w-1.5 h-1.5 rounded-full bg-marigoldBright" aria-hidden="true"></div>
+          </div>
+        </div>
+      </button>
+
+      <!-- 3D Flipbook Pages (4 Pages) -->
+      <div class="book-viewport" id="bookViewport">
+
+        <!-- ==================== PAGE 1: RETRO BOLLYWOOD MOVIE POSTER COVER ==================== -->
+        <section
+          class="page active-page"
+          data-page="0"
+          aria-label="Page 1: Welcome"
+        >
+          <div class="poster-inner page-welcome-inner text-center">
+            <div class="poster-frame" aria-hidden="true"></div>
+
+            <!-- Corner Starbursts -->
+            <span class="absolute top-4 left-4 text-marigold text-xs pointer-events-none" aria-hidden="true">&#10022;</span>
+            <span class="absolute bottom-11 left-4 text-rani text-[10px] pointer-events-none" aria-hidden="true">&#10022;</span>
+            <span class="absolute bottom-11 right-4 text-rani text-[10px] pointer-events-none" aria-hidden="true">&#10022;</span>
+
+            <!-- Top Billing Line -->
+            <p class="reveal delay-1 font-mono text-[8.5px] uppercase tracking-[0.22em] text-marigoldBright font-bold mb-2">
+              &#9733; A Family Production &middot; Presenting &#9733;
+            </p>
+
+            <!-- Save the Date Poster Ribbon -->
+            <div class="reveal delay-2 inline-block px-3.5 py-1 bg-raniDeep border border-marigold -rotate-1 stamp-shadow mb-3">
+              <span class="font-poster text-[10px] uppercase tracking-[0.26em] text-cream">
+                Save The Date
+              </span>
+            </div>
+
+            <!-- Oversized Retro Bollywood Couple Names -->
+            <h1 id="coupleNamesHeading" class="reveal delay-3 font-retro text-[2.35rem] leading-[1.02] text-cream hero-shadow tracking-normal mb-2">
+              Sai
+              <span class="block text-marigoldBright text-[1.65rem] my-0.5">&amp;</span>
+              Sharmistha
+            </h1>
+
+            <!-- Tilted Starburst Sticker Badge -->
+            <div class="reveal delay-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-marigold text-posterInk border border-cream/80 rotate-1 stamp-shadow-pink mb-3">
+              <span class="font-poster text-[9px] uppercase tracking-[0.14em]">
+                Are Getting Married! &middot; Jan &rsquo;27
+              </span>
+            </div>
+
+            <!-- Retro Tagline -->
+            <p class="reveal delay-5 font-mono text-[10px] leading-relaxed text-creamMuted max-w-[235px] mb-3">
+              Together with our families, we joyfully invite you to celebrate the beginning of our forever.
+            </p>
+
+            <!-- Pair of Fine-Line Ceremonial Elephants in Marigold & Rani Pink -->
+            <div class="reveal delay-6 flex items-center justify-center gap-3 mb-2.5" aria-hidden="true">
+              <svg class="w-12 h-8" viewBox="0 0 76 52" fill="none">
+                <path d="M14 40 L14 26 C14 16 22 11 34 11 C44 11 50 15 53 20 C57 20 60 22 60 26 C60 31 58 34 62 36 C64 37 66 36 67 34" stroke="#FBBF24" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M52 25 C50 29 50 35 50 42 M43 34 L43 42 M26 34 L26 42 M18 33 L18 42" stroke="#FBBF24" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M18 33 Q34 35 43 34" stroke="#FBBF24" stroke-width="1.2" />
+                <path d="M48 16 C43 16 41 21 43 26 C45 28 49 27 50 24" stroke="#EC4899" stroke-width="1.2" fill="#2A0812" />
+                <path d="M23 13 Q33 11 41 14 L40 27 Q31 29 22 26 Z" stroke="#EC4899" stroke-width="1.1" fill="#D81B60" fill-opacity="0.35" />
+                <circle cx="31.5" cy="20" r="2.2" stroke="#FDEFD9" stroke-width="0.9" />
+                <circle cx="53.5" cy="21.5" r="0.9" fill="#FDEFD9" />
+                <path d="M56 27 Q60 29 63 27" stroke="#FDEFD9" stroke-width="1.1" stroke-linecap="round" />
+              </svg>
+
+              <span class="text-tealPop text-xs">&#10022;</span>
+
+              <svg class="w-12 h-8 -scale-x-100" viewBox="0 0 76 52" fill="none">
+                <path d="M14 40 L14 26 C14 16 22 11 34 11 C44 11 50 15 53 20 C57 20 60 22 60 26 C60 31 58 34 62 36 C64 37 66 36 67 34" stroke="#FBBF24" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M52 25 C50 29 50 35 50 42 M43 34 L43 42 M26 34 L26 42 M18 33 L18 42" stroke="#FBBF24" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M18 33 Q34 35 43 34" stroke="#FBBF24" stroke-width="1.2" />
+                <path d="M48 16 C43 16 41 21 43 26 C45 28 49 27 50 24" stroke="#EC4899" stroke-width="1.2" fill="#2A0812" />
+                <path d="M23 13 Q33 11 41 14 L40 27 Q31 29 22 26 Z" stroke="#EC4899" stroke-width="1.1" fill="#D81B60" fill-opacity="0.35" />
+                <circle cx="31.5" cy="20" r="2.2" stroke="#FDEFD9" stroke-width="0.9" />
+                <circle cx="53.5" cy="21.5" r="0.9" fill="#FDEFD9" />
+                <path d="M56 27 Q60 29 63 27" stroke="#FDEFD9" stroke-width="1.1" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <!-- Classic Movie-Poster Bottom Billing -->
+            <p class="reveal delay-6 font-mono text-[7.5px] uppercase tracking-[0.18em] text-marigold/85 border-y border-marigold/30 py-1 px-2">
+              Featuring: Baraat &middot; Shaadi &middot; Reception
+            </p>
+
+            <!-- Anchored Swipe Prompt cleanly tucked right above bottom nav -->
+            <div class="reveal delay-6 absolute bottom-10 left-0 right-0 flex items-center justify-center gap-1.5 text-marigoldBright pointer-events-none">
+              <span class="font-poster text-[8.5px] uppercase tracking-[0.2em]">Swipe for Showtimes</span>
+              <svg class="w-3 h-3 swipe-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 2: BARAAT & SHAADI (SHOW 01 CONCERT PASS) ==================== -->
+        <section
+          class="page upcoming-page"
+          data-page="1"
+          aria-label="Page 2: Baraat and Shaadi"
+        >
+          <div class="poster-inner text-center">
+            <div class="poster-frame" aria-hidden="true"></div>
+
+            <!-- Concert Pass Top Stub Bar -->
+            <div class="reveal delay-1 w-full flex items-center justify-between px-2 mb-1.5">
+              <span class="px-2 py-0.5 bg-marigold text-posterInk font-poster text-[8.5px] uppercase tracking-[0.16em]">
+                Show 01
+              </span>
+              <span class="font-mono text-[8.5px] uppercase tracking-[0.16em] text-creamMuted">
+                Day 01 &middot; VIP Pass
+              </span>
+            </div>
+
+            <div class="reveal delay-1 ticket-divider mb-2" aria-hidden="true"></div>
+
+            <!-- Baraat Ceremonial Horse (Ghodi) Crest -->
+            <div class="reveal delay-1 mb-0.5" aria-hidden="true">
+              <svg class="baraat-horse-crest w-32 h-[64px]" viewBox="0 0 200 105" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="14" y1="58" x2="32" y2="58" stroke="#F59E0B" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="12" cy="58" r="1.4" fill="#EC4899"/>
+                <line x1="168" y1="58" x2="186" y2="58" stroke="#F59E0B" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="188" cy="58" r="1.4" fill="#EC4899"/>
+                <path d="M 32 36 Q 32 40 28 40 Q 32 40 32 44 Q 32 40 36 40 Q 32 40 32 36 Z" fill="#FBBF24"/>
+                <path d="M 148 22 Q 148 26 144 26 Q 148 26 148 30 Q 148 26 152 26 Q 148 26 148 22 Z" fill="#2DD4BF"/>
+                <circle cx="162" cy="40" r="1.4" fill="#EC4899" opacity="0.8"/>
+                <line x1="34" y1="91" x2="166" y2="91" stroke="#F59E0B" stroke-width="0.9" stroke-linecap="round" opacity="0.5"/>
+                <path d="M 59 51 C 48 51, 43 60, 44 71 C 45 77, 42 81, 39 83" stroke="#FDEFD9" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M 57 55 C 50 57, 48 64, 48 73" stroke="#F59E0B" stroke-width="1" stroke-linecap="round"/>
+                <path d="M 63 61 C 60 68, 58 74, 56 79 L 54 88" stroke="#FDEFD9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="52" y1="88" x2="57" y2="88" stroke="#FDEFD9" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M 71 63 C 71 70, 72 76, 74 81 L 76 88" stroke="#FDEFD9" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+                <line x1="74" y1="88" x2="79" y2="88" stroke="#FDEFD9" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+                <path d="M 95 62 C 95 70, 96 78, 97 88" stroke="#FDEFD9" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
+                <line x1="95" y1="88" x2="100" y2="88" stroke="#FDEFD9" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+                <path d="M 101 59 C 107 62, 113 65, 115 69 C 114 73, 110 76, 107 79" stroke="#FDEFD9" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="105" y1="79" x2="109" y2="81" stroke="#FDEFD9" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="55" cy="84" r="1.2" fill="#FBBF24"/>
+                <circle cx="97" cy="84" r="1.2" fill="#FBBF24"/>
+                <circle cx="110" cy="76" r="1.2" fill="#FBBF24"/>
+                <path d="M 64 48 C 72 49, 82 48, 90 44 C 96 39, 101 31, 107 25 L 110 19 L 112 25 C 117 28, 122 33, 126 38 C 127 40, 125 43, 122 43 C 119 43, 116 41, 114 42 C 111 48, 108 55, 103 60 C 92 65, 76 66, 66 63 C 58 61, 56 54, 64 48 Z"
+                      fill="#2A0812" stroke="#FDEFD9" stroke-width="1.45" stroke-linejoin="round"/>
+                <path d="M 103 27 Q 99 28 97 31 M 99 32 Q 95 33 93 36 M 95 37 Q 91 38 89 41" stroke="#FBBF24" stroke-width="1" stroke-linecap="round"/>
+                <circle cx="116" cy="32" r="1" fill="#FDEFD9"/>
+                <path d="M 111 24 C 113 16, 118 11, 123 10 C 122 15, 118 20, 112 24 Z" fill="#EC4899" fill-opacity="0.4" stroke="#FBBF24" stroke-width="1.1" stroke-linejoin="round"/>
+                <circle cx="111.5" cy="24.5" r="1.8" fill="#FBBF24"/>
+                <path d="M 121 34 L 118 40 M 119 37 L 111 25" stroke="#F59E0B" stroke-width="0.95" stroke-linecap="round"/>
+                <path d="M 118 40 Q 106 49 91 47" stroke="#F59E0B" stroke-width="0.95" stroke-linecap="round"/>
+                <path d="M 94 43 Q 102 48 106 55" stroke="#EC4899" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1 3.2"/>
+                <path d="M 68 48 C 76 49, 84 48, 91 45 L 91 61 C 84 63, 75 63, 68 61 Z"
+                      fill="#D81B60" fill-opacity="0.45" stroke="#FBBF24" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M 79.5 51.5 L 83 55 L 79.5 58.5 L 76 55 Z" stroke="#FDEFD9" stroke-width="0.95" fill="none"/>
+                <circle cx="79.5" cy="55" r="1.1" fill="#FBBF24"/>
+                <circle cx="71" cy="63.5" r="1" fill="#FBBF24"/>
+                <circle cx="75.5" cy="64.2" r="1" fill="#FBBF24"/>
+                <circle cx="80" cy="64.4" r="1" fill="#FBBF24"/>
+                <circle cx="84.5" cy="64.2" r="1" fill="#FBBF24"/>
+                <circle cx="89" cy="63.5" r="1" fill="#FBBF24"/>
+              </svg>
+            </div>
+
+            <!-- Poster Section Title -->
+            <h2 class="reveal delay-2 font-retro text-[1.45rem] leading-tight text-marigoldBright sub-shadow mb-2.5">
+              Baraat &amp; Shaadi
+            </h2>
+
+            <!-- Date & Time Ticket Block -->
+            <div class="reveal delay-3 w-full bg-velvetDeep/80 border border-marigold/40 rounded-lg px-3 py-2 mb-2.5">
+              <p class="font-mono text-[8px] uppercase tracking-[0.22em] text-rani font-bold mb-0.5">
+                Date &amp; Showtime
+              </p>
+              <p id="baraatDateText" class="font-poster text-[13px] uppercase tracking-[0.06em] text-cream">
+                Thursday, 28 January <span id="baraatYearText" class="text-marigoldBright">2027</span>
+              </p>
+              <p id="baraatTimeText" class="font-mono text-[10px] uppercase tracking-[0.16em] text-creamMuted mt-0.5">
+                5:30 PM Onwards
+              </p>
+            </div>
+
+            <!-- Venue Ticket Block -->
+            <div class="reveal delay-4 w-full bg-velvetDeep/80 border border-marigold/40 rounded-lg px-3 py-2 mb-3">
+              <p class="font-mono text-[8px] uppercase tracking-[0.22em] text-tealPop font-bold mb-0.5">
+                Venue
+              </p>
+              <h3 id="baraatVenueText" class="font-poster text-[14px] uppercase tracking-[0.06em] text-cream leading-snug">
+                M.Rampur
+              </h3>
+              <p id="baraatCityText" class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-creamMuted mt-0.5">
+                Kalahandi, India
+              </p>
+            </div>
+
+            <!-- Stamp-Style View Location Button -->
+            <div class="reveal delay-5 mb-2.5">
+              <a
+                id="baraatLocationBtn"
+                href="https://maps.google.com/?q=M.Rampur+Kalahandi+Odisha"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-marigold text-posterInk border border-cream/80 font-poster text-[9.5px] uppercase tracking-[0.16em] stamp-shadow-pink hover:bg-marigoldBright transition-colors duration-200"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>View Location</span>
+              </a>
+            </div>
+
+            <!-- Faux Ticket Barcode Footer -->
+            <div class="reveal delay-6 flex flex-col items-center gap-1" aria-hidden="true">
+              <div class="faux-barcode"></div>
+              <span class="font-mono text-[7px] uppercase tracking-[0.22em] text-creamMuted/75">
+                Admit All &middot; Bring Your Dancing Shoes
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 3: THE RECEPTION (SHOW 02 EVENING PASS) ==================== -->
+        <section
+          class="page upcoming-page"
+          data-page="2"
+          aria-label="Page 3: The Reception"
+        >
+          <div class="poster-inner text-center">
+            <div class="poster-frame" aria-hidden="true"></div>
+
+            <!-- Concert Pass Top Stub Bar -->
+            <div class="reveal delay-1 w-full flex items-center justify-between px-2 mb-1.5">
+              <span class="px-2 py-0.5 bg-raniDeep text-cream font-poster text-[8.5px] uppercase tracking-[0.16em]">
+                Show 02
+              </span>
+              <span class="font-mono text-[8.5px] uppercase tracking-[0.16em] text-tealPop">
+                Day 02 &middot; Evening Gala
+              </span>
+            </div>
+
+            <div class="reveal delay-1 ticket-divider mb-1.5" aria-hidden="true"></div>
+
+            <!-- Palace Jharokha with Glowing Fairy Lights Crest -->
+            <div class="reveal delay-1 mb-0.5" aria-hidden="true">
+              <svg class="w-36 h-[70px] mx-auto" viewBox="0 0 210 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="evening-star-1" d="M30 26 Q30 30 26 30 Q30 30 30 34 Q30 30 34 30 Q30 30 30 26 Z" fill="#FBBF24" />
+                <path class="evening-star-2" d="M180 24 Q180 28 176 28 Q180 28 180 32 Q180 28 184 28 Q180 28 180 24 Z" fill="#2DD4BF" />
+                <path class="evening-star-2" d="M44 54 Q44 56.5 41.5 56.5 Q44 56.5 44 59 Q44 56.5 46.5 56.5 Q44 56.5 44 54 Z" fill="#EC4899" />
+                <circle class="evening-star-1" cx="168" cy="52" r="1.3" fill="#FBBF24" />
+
+                <line x1="105" y1="6" x2="105" y2="12" stroke="#FBBF24" stroke-width="1.1" stroke-linecap="round" />
+                <circle cx="105" cy="11.5" r="1.7" fill="#EC4899" stroke="#FBBF24" stroke-width="0.8" />
+                <path d="M84 28 C84 18 93 13 105 13 C117 13 126 18 126 28" stroke="#FDEFD9" stroke-width="1.25" fill="#2A0812" />
+                <path d="M105 13 L105 28 M95 15 Q94 21 94 28 M115 15 Q116 21 116 28" stroke="#F59E0B" stroke-width="0.75" stroke-opacity="0.8" />
+
+                <path d="M58 34 Q66 28 78 28 L132 28 Q144 28 152 34 L147 36 L63 36 Z" stroke="#FDEFD9" stroke-width="1.2" fill="#3F0E1D" stroke-linejoin="round" />
+                <line x1="65" y1="32" x2="145" y2="32" stroke="#FBBF24" stroke-width="0.8" />
+
+                <path d="M60 35 Q82 42 105 37 Q128 42 150 35" stroke="#FBBF24" stroke-width="0.8" />
+                <g class="fairy-bulb-1">
+                  <circle cx="72" cy="38.5" r="3.6" fill="#F59E0B" fill-opacity="0.35" />
+                  <circle cx="72" cy="38.5" r="1.5" fill="#FBBF24" />
+                </g>
+                <g class="fairy-bulb-2">
+                  <circle cx="88" cy="39.5" r="3.8" fill="#EC4899" fill-opacity="0.35" />
+                  <circle cx="88" cy="39.5" r="1.5" fill="#FDEFD9" />
+                </g>
+                <g class="fairy-bulb-3">
+                  <circle cx="105" cy="37.2" r="4" fill="#2DD4BF" fill-opacity="0.35" />
+                  <circle cx="105" cy="37.2" r="1.6" fill="#FBBF24" />
+                </g>
+                <g class="fairy-bulb-4">
+                  <circle cx="122" cy="39.5" r="3.8" fill="#EC4899" fill-opacity="0.35" />
+                  <circle cx="122" cy="39.5" r="1.5" fill="#FDEFD9" />
+                </g>
+                <g class="fairy-bulb-1">
+                  <circle cx="138" cy="38.5" r="3.6" fill="#F59E0B" fill-opacity="0.35" />
+                  <circle cx="138" cy="38.5" r="1.5" fill="#FBBF24" />
+                </g>
+
+                <line x1="68" y1="36" x2="68" y2="78" stroke="#FDEFD9" stroke-width="1.25" />
+                <line x1="72.5" y1="36" x2="72.5" y2="78" stroke="#F59E0B" stroke-width="0.9" />
+                <line x1="137.5" y1="36" x2="137.5" y2="78" stroke="#F59E0B" stroke-width="0.9" />
+                <line x1="142" y1="36" x2="142" y2="78" stroke="#FDEFD9" stroke-width="1.25" />
+
+                <path d="M72.5 54 Q76 47 83 47 Q88 41 96 42 Q101 37 105 35 Q109 37 114 42 Q122 41 127 47 Q134 47 137.5 54" stroke="#EC4899" stroke-width="1.25" fill="none" stroke-linecap="round" />
+
+                <path d="M73 53 Q105 64 137 53" stroke="#FBBF24" stroke-width="0.75" />
+                <g class="fairy-bulb-2">
+                  <circle cx="85" cy="56.8" r="3.4" fill="#F59E0B" fill-opacity="0.35" />
+                  <circle cx="85" cy="56.8" r="1.4" fill="#FBBF24" />
+                </g>
+                <g class="fairy-bulb-4">
+                  <circle cx="105" cy="59.2" r="4.2" fill="#EC4899" fill-opacity="0.4" />
+                  <circle cx="105" cy="59.2" r="1.6" fill="#FDEFD9" />
+                </g>
+                <g class="fairy-bulb-3">
+                  <circle cx="125" cy="56.8" r="3.4" fill="#F59E0B" fill-opacity="0.35" />
+                  <circle cx="125" cy="56.8" r="1.4" fill="#FBBF24" />
+                </g>
+
+                <rect x="63" y="78" width="84" height="10" rx="1.5" stroke="#FDEFD9" stroke-width="1.2" fill="#2A0812" />
+                <path d="M73 83 L77 80 L81 83 L77 86 Z M89 83 L93 80 L97 83 L93 86 Z M101 83 L105 80 L109 83 L105 86 Z M113 83 L117 80 L121 83 L117 86 Z M129 83 L133 80 L137 83 L133 86 Z" stroke="#FBBF24" stroke-width="0.85" fill="#D81B60" fill-opacity="0.4" />
+
+                <path d="M68 88 Q74 96 82 96 L128 96 Q136 96 142 88" stroke="#FDEFD9" stroke-width="1.1" fill="#3F0E1D" />
+                <path d="M84 88 Q84 94 79 95 M105 88 L105 98 M126 88 Q126 94 131 95" stroke="#FBBF24" stroke-width="0.9" />
+                <path d="M105 97 C103 99.5 103 102 105 103.5 C107 102 107 99.5 105 97 Z" fill="#EC4899" />
+
+                <line x1="30" y1="88" x2="56" y2="88" stroke="#F59E0B" stroke-width="0.85" opacity="0.6" />
+                <line x1="154" y1="88" x2="180" y2="88" stroke="#F59E0B" stroke-width="0.85" opacity="0.6" />
+              </svg>
+            </div>
+
+            <!-- Poster Section Title -->
+            <h2 class="reveal delay-2 font-retro text-[1.45rem] leading-tight text-cream hero-shadow mb-2">
+              The Reception
+            </h2>
+
+            <!-- Date & Time Ticket Block -->
+            <div class="reveal delay-3 w-full bg-velvetDeep/80 border border-rani/45 rounded-lg px-3 py-2 mb-2.5">
+              <p class="font-mono text-[8px] uppercase tracking-[0.22em] text-marigoldBright font-bold mb-0.5">
+                Date &amp; Showtime
+              </p>
+              <p id="receptionDateText" class="font-poster text-[13px] uppercase tracking-[0.06em] text-cream">
+                Friday, 29 January <span id="receptionYearText" class="text-marigoldBright">2027</span>
+              </p>
+              <p id="receptionTimeText" class="font-mono text-[10px] uppercase tracking-[0.16em] text-creamMuted mt-0.5">
+                7:30 PM Onwards
+              </p>
+            </div>
+
+            <!-- Venue Ticket Block -->
+            <div class="reveal delay-4 w-full bg-velvetDeep/80 border border-rani/45 rounded-lg px-3 py-2 mb-3">
+              <p class="font-mono text-[8px] uppercase tracking-[0.22em] text-tealPop font-bold mb-0.5">
+                Venue
+              </p>
+              <h3 id="receptionVenueText" class="font-poster text-[13px] uppercase tracking-[0.04em] text-cream leading-snug">
+                Community Hall, Muniguda
+              </h3>
+              <p id="receptionCityText" class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-creamMuted mt-0.5">
+                Rayagada, India
+              </p>
+            </div>
+
+            <!-- Stamp-Style View Location Button -->
+            <div class="reveal delay-5 mb-2">
+              <a
+                id="receptionLocationBtn"
+                href="https://maps.app.goo.gl/LCdbbTPdcDimNQLBA"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-raniDeep text-cream border border-marigold font-poster text-[9.5px] uppercase tracking-[0.16em] stamp-shadow hover:bg-rani transition-colors duration-200"
+              >
+                <svg class="w-3.5 h-3.5 text-marigoldBright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>View Location</span>
+              </a>
+            </div>
+
+            <!-- Faux Ticket Barcode Footer -->
+            <div class="reveal delay-6 flex flex-col items-center gap-1" aria-hidden="true">
+              <div class="faux-barcode"></div>
+              <span class="font-mono text-[7px] uppercase tracking-[0.22em] text-creamMuted/75">
+                Main Character Energy &middot; Admit All
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 4: COUNTDOWN MARQUEE & CALENDAR ==================== -->
+        <section
+          class="page upcoming-page"
+          data-page="3"
+          aria-label="Page 4: Countdown and Save to Calendar"
+        >
+          <div class="poster-inner text-center">
+            <div class="poster-frame" aria-hidden="true"></div>
+
+            <!-- Lovebirds & Lotus Crest in Neon Marigold & Rani -->
+            <div class="reveal delay-1 mb-2" aria-hidden="true">
+              <svg class="w-32 h-11 mx-auto" viewBox="0 0 150 48" fill="none">
+                <path d="M12 36 Q48 28 75 34 Q102 28 138 36" stroke="#F59E0B" stroke-width="1.1" stroke-opacity="0.8" />
+                <path d="M75 18 C72.5 23 72.5 28 75 32 C77.5 28 77.5 23 75 18 Z" stroke="#EC4899" stroke-width="1.2" fill="#D81B60" fill-opacity="0.45" />
+                <path d="M75 32 C70 28 67 24 66 21 C70 23 72.5 27 75 32 Z" stroke="#FBBF24" stroke-width="1" />
+                <path d="M75 32 C80 28 83 24 84 21 C80 23 77.5 27 75 32 Z" stroke="#FBBF24" stroke-width="1" />
+                <path d="M36 30 C37 21 44 17 50 19 C53 20 55 18 56 17 C55 20 53 22 51 23 C48 28 43 31 36 30 Z" stroke="#FDEFD9" stroke-width="1.2" fill="#2A0812" />
+                <path d="M36 30 L26 34 L32 27" stroke="#2DD4BF" stroke-width="1.1" />
+                <circle cx="51.5" cy="19.5" r="0.85" fill="#FBBF24" />
+                <path d="M114 30 C113 21 106 17 100 19 C97 20 95 18 94 17 C95 20 97 22 99 23 C102 28 107 31 114 30 Z" stroke="#FDEFD9" stroke-width="1.2" fill="#2A0812" />
+                <path d="M114 30 L124 34 L118 27" stroke="#2DD4BF" stroke-width="1.1" />
+                <circle cx="98.5" cy="19.5" r="0.85" fill="#FBBF24" />
+              </svg>
+            </div>
+
+            <!-- Marquee Eyebrow -->
+            <div class="reveal delay-1 inline-block px-3 py-0.5 bg-velvetDeep border border-marigold/60 rounded-full mb-2">
+              <span class="font-mono text-[8.5px] uppercase tracking-[0.24em] text-tealPop font-bold">
+                Showtime 
+              </span>
+            </div>
+
+            <!-- Hero Heading -->
+            <h2 class="reveal delay-2 font-retro text-[1.5rem] leading-tight text-cream hero-shadow mb-4">
+              To Our Next Chapter
+            </h2>
+
+            <!-- Retro Split-Flap / Cinema Marquee Countdown Grid -->
+            <div
+              class="reveal delay-3 w-full max-w-[264px] grid grid-cols-4 gap-1.5 mb-5"
+              aria-live="polite"
+            >
+              <div class="bg-posterInk border border-marigold/60 rounded-md py-2.5 px-1 stamp-shadow flex flex-col items-center">
+                <span id="cdDays" class="font-poster text-[1.2rem] leading-none text-marigoldBright">00</span>
+                <span class="font-mono text-[7px] uppercase tracking-[0.14em] text-creamMuted mt-1.5">Days</span>
+              </div>
+              <div class="bg-posterInk border border-marigold/60 rounded-md py-2.5 px-1 stamp-shadow flex flex-col items-center">
+                <span id="cdHours" class="font-poster text-[1.2rem] leading-none text-cream">00</span>
+                <span class="font-mono text-[7px] uppercase tracking-[0.14em] text-creamMuted mt-1.5">Hrs</span>
+              </div>
+              <div class="bg-posterInk border border-marigold/60 rounded-md py-2.5 px-1 stamp-shadow flex flex-col items-center">
+                <span id="cdMinutes" class="font-poster text-[1.2rem] leading-none text-cream">00</span>
+                <span class="font-mono text-[7px] uppercase tracking-[0.14em] text-creamMuted mt-1.5">Mins</span>
+              </div>
+              <div class="bg-posterInk border border-rani/70 rounded-md py-2.5 px-1 stamp-shadow flex flex-col items-center">
+                <span id="cdSeconds" class="font-poster text-[1.2rem] leading-none text-rani">00</span>
+                <span class="font-mono text-[7px] uppercase tracking-[0.14em] text-creamMuted mt-1.5">Secs</span>
+              </div>
+            </div>
+
+            <!-- Chunky Save to Calendar Ticket Button -->
+            <div class="reveal delay-4 mb-5">
+              <button
+                id="openCalendarSheetBtn"
+                type="button"
+                class="group inline-flex items-center gap-2 px-5 py-3 rounded-md bg-marigold text-posterInk border-2 border-cream font-poster text-[10px] uppercase tracking-[0.16em] stamp-shadow-pink hover:bg-marigoldBright transition-all duration-200 focus:outline-none"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+                  <line x1="16" x2="16" y1="2" y2="6"></line>
+                  <line x1="8" x2="8" y1="2" y2="6"></line>
+                  <line x1="3" x2="21" y1="10" y2="10"></line>
+                </svg>
+                <span>Save to Calendar</span>
+              </button>
+            </div>
+
+            <!-- Film-Credit Footer -->
+            <div class="reveal delay-5">
+              <div class="w-10 h-px bg-marigold/50 mx-auto mb-2"></div>
+              <p class="font-mono text-[8.5px] uppercase tracking-[0.16em] text-creamMuted">
+                Formal Invitation to Follow
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Navigation Bar (Lowered cleanly to bottom-1.5) -->
+      <nav
+        class="absolute bottom-1.5 left-0 right-0 z-40 px-5 flex items-center justify-between pointer-events-none"
+        aria-label="Page navigation"
+      >
+        <button
+          id="prevBtn"
+          type="button"
+          aria-label="Previous page"
+          class="pointer-events-auto w-7 h-7 rounded-full flex items-center justify-center text-marigold hover:text-cream disabled:opacity-20 transition-all duration-300 focus:outline-none"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+
+        <div class="flex flex-col items-center gap-1">
+          <div class="flex items-center gap-1.5" id="pageDots" aria-hidden="true">
+            <span class="h-[2.5px] w-4 bg-marigold transition-all duration-300 rounded-full"></span>
+            <span class="h-[2.5px] w-1.5 bg-cream/30 transition-all duration-300 rounded-full"></span>
+            <span class="h-[2.5px] w-1.5 bg-cream/30 transition-all duration-300 rounded-full"></span>
+            <span class="h-[2.5px] w-1.5 bg-cream/30 transition-all duration-300 rounded-full"></span>
+          </div>
+          <span id="pageCounter" class="font-mono text-[8px] font-bold tracking-[0.22em] text-creamMuted leading-none">
+            01 / 04
+          </span>
+        </div>
+
+        <button
+          id="nextBtn"
+          type="button"
+          aria-label="Next page"
+          class="pointer-events-auto w-7 h-7 rounded-full flex items-center justify-center text-marigold hover:text-cream disabled:opacity-20 transition-all duration-300 focus:outline-none"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Deep Velvet Maroon Bottom Sheet for Save to Calendar (Two-Event Toggle) -->
+      <div
+        id="calendarSheet"
+        class="sheet-backdrop absolute inset-0 z-50 bg-posterInk/70 backdrop-blur-[2px] flex items-end justify-center"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="calendarSheetTitle"
+      >
+        <div class="sheet-panel w-full bg-velvet rounded-t-2xl border-t-2 border-marigold px-5 pt-3.5 pb-7 shadow-2xl">
+          <div class="w-10 h-1 rounded-full bg-marigold/50 mx-auto mb-3.5"></div>
+
+          <p id="calendarSheetTitle" class="font-poster text-[10px] uppercase tracking-[0.22em] text-marigoldBright text-center mb-1">
+            Add to Your Calendar
+          </p>
+          <p id="calendarSheetSubtitle" class="font-mono text-[10.5px] text-creamMuted text-center mb-4">
+            Baraat &amp; Shaadi &middot; 28 Jan 2027
+          </p>
+
+          <!-- Two-Event Pill Toggle -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-posterInk border border-marigold/40 mb-4" role="tablist" aria-label="Select ceremony">
+            <button
+              id="calTabBaraat"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="py-2 px-2 rounded-md font-poster text-[8.5px] uppercase tracking-[0.1em] bg-marigold text-posterInk transition-all duration-200"
+            >
+              Baraat &middot; 28 Jan
+            </button>
+            <button
+              id="calTabReception"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="py-2 px-2 rounded-md font-poster text-[8.5px] uppercase tracking-[0.1em] text-creamMuted hover:text-cream transition-all duration-200"
+            >
+              Reception &middot; 29 Jan
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            <a
+              id="googleCalendarLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full flex items-center justify-between px-4 py-3 rounded-lg border border-marigold/50 bg-velvetDeep hover:border-rani hover:bg-velvetLight transition-all duration-200"
+            >
+              <span class="font-poster text-[10px] uppercase tracking-[0.16em] text-cream">Google Calendar</span>
+              <svg class="w-4 h-4 text-marigoldBright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+
+            <button
+              id="downloadIcsBtn"
+              type="button"
+              class="w-full flex items-center justify-between px-4 py-3 rounded-lg border border-marigold/50 bg-velvetDeep hover:border-rani hover:bg-velvetLight transition-all duration-200 text-left"
+            >
+              <span class="font-poster text-[10px] uppercase tracking-[0.16em] text-cream">Apple / Outlook (.ics)</span>
+              <svg class="w-4 h-4 text-marigoldBright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
+            </button>
+          </div>
+
+          <button
+            id="closeCalendarSheetBtn"
+            type="button"
+            class="w-full mt-4 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.22em] text-creamMuted hover:text-cream transition-colors"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Toast Notification -->
+      <div
+        id="toast"
+        class="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-md bg-marigold text-posterInk border border-cream font-poster text-[9px] uppercase tracking-[0.16em] opacity-0 transition-opacity duration-300 whitespace-nowrap stamp-shadow"
+        role="status"
+      >
+        Calendar file saved
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. EVENT & PHOTO BOOTH CONFIGURATION
+         ===================================================================== */
+      const EVENT_CONFIG = {
+        coupleNames: 'Sai & Sharmistha',
+        customAudioUrl: 'untill_i_found_you.mp3',
+
+        baraat: {
+          title: 'Sai & Sharmistha — Baraat & Shaadi',
+          shortLabel: 'Baraat & Shaadi · 28 Jan 2027',
+          description:
+            'Join us for the Baraat & Shaadi celebrations of Sai & Sharmistha. Formal invitation to follow.',
+          startIso: '2027-01-28T17:30:00+05:30',
+          endIso: '2027-01-28T23:30:00+05:30',
+          icsFile: 'Sai-Sharmistha-Baraat-Shaadi.ics',
+          uid: 'sai-sharmistha-baraat-20270128@savethedate',
+        },
+
+        reception: {
+          title: 'Sai & Sharmistha — The Reception',
+          shortLabel: 'The Reception · 29 Jan 2027',
+          description:
+            'Join us for the evening Reception celebrating Sai & Sharmistha. Formal invitation to follow.',
+          startIso: '2027-01-29T19:30:00+05:30',
+          endIso: '2027-01-29T23:30:00+05:30',
+          icsFile: 'Sai-Sharmistha-Reception.ics',
+          uid: 'sai-sharmistha-reception-20270129@savethedate',
+        },
+      };
+
+      const COUPLE_PHOTOS = [
+        { url: './photos/pic1.jpeg', caption: 'S&S ’26', frameNo: 'TAKE 01', theme: 'sunset' },
+        { url: './photos/pic2.jpeg', caption: 'FOREVER', frameNo: 'TAKE 02', theme: 'marigold' },
+        { url: './photos/pic3.jpeg', caption: 'ENGAGEMENT', frameNo: 'TAKE 03', theme: 'blush' },
+        { url: './photos/pic4.jpeg', caption: 'JUL ’26', frameNo: 'TAKE 04', theme: 'ivory' },
+        { url: './photos/pic5.jpeg', caption: 'ME', frameNo: 'TAKE 05', theme: 'terracotta' },
+        { url: './photos/pic6.jpeg', caption: 'S&S ’27', frameNo: 'TAKE 06', theme: 'sage' },
+        { url: './photos/pic7.jpeg', caption: 'OUR STORY', frameNo: 'TAKE 07', theme: 'sunset' },
+        { url: './photos/pic8.jpeg', caption: 'LOVE', frameNo: 'TAKE 08', theme: 'marigold' },
+        { url: './photos/pic9.jpeg', caption: '28.01.27', frameNo: 'TAKE 09', theme: 'blush' },
+      ];
+
+      /* =====================================================================
+         2. RENDER FLOWING 3-STRIP RETRO PHOTO BOOTH COLLAGE
+         ===================================================================== */
+      function buildPhotoBoothStripCard(photo) {
+        return `
+          <div class="booth-strip">
+            <div class="booth-frame">
+              <img src="${photo.url}" alt="Sai and Sharmistha ${photo.frameNo}" loading="lazy" />
+            </div>
+            <div class="booth-meta">
+              <span>${photo.frameNo}</span>
+              <span>${photo.caption}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function initPhotoBooth() {
+        const tracks = [
+          document.getElementById('boothTrack0'),
+          document.getElementById('boothTrack1'),
+          document.getElementById('boothTrack2'),
+        ];
+
+        tracks.forEach((track, colIdx) => {
+          const colPhotos = [];
+          for (let i = 0; i < 4; i++) {
+            colPhotos.push(COUPLE_PHOTOS[(i * 3 + colIdx) % COUPLE_PHOTOS.length]);
+          }
+          const singleSetHtml = colPhotos.map((p) => buildPhotoBoothStripCard(p)).join('');
+          track.innerHTML = singleSetHtml + singleSetHtml;
+        });
+      }
+
+      initPhotoBooth();
+
+      /* =====================================================================
+         3. ZERO-OVERLAP 3D PAGE-TURN & SWIPE NAVIGATION (4 PAGES, 1.25s)
+         ===================================================================== */
+      const pages = Array.from(document.querySelectorAll('.page'));
+      const totalPages = pages.length;
+      const cardShell = document.getElementById('cardShell');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const pageCounter = document.getElementById('pageCounter');
+      const pageDots = Array.from(document.querySelectorAll('#pageDots span'));
+      const calendarSheet = document.getElementById('calendarSheet');
+
+      let currentPage = 0;
+      let isAnimating = false;
+
+      function settlePages() {
+        pages.forEach((page, index) => {
+          page.classList.remove('active-page', 'flipped', 'upcoming-page', 'is-turning', 'is-revealed');
+          if (index < currentPage) {
+            page.classList.add('flipped');
+          } else if (index === currentPage) {
+            page.classList.add('active-page');
+          } else {
+            page.classList.add('upcoming-page');
+          }
+        });
+
+        pageCounter.textContent = `0${currentPage + 1} / 0${totalPages}`;
+        prevBtn.disabled = currentPage === 0;
+        nextBtn.disabled = currentPage === totalPages - 1;
+
+        pageDots.forEach((dot, idx) => {
+          if (idx === currentPage) {
+            dot.classList.remove('w-1.5', 'bg-cream/30');
+            dot.classList.add('w-4', 'bg-marigold');
+          } else {
+            dot.classList.remove('w-4', 'bg-marigold');
+            dot.classList.add('w-1.5', 'bg-cream/30');
+          }
+        });
+      }
+
+      function goToPage(targetIndex) {
+        if (isAnimating || targetIndex < 0 || targetIndex >= totalPages || targetIndex === currentPage) {
+          return;
+        }
+        isAnimating = true;
+
+        const isForward = targetIndex > currentPage;
+        const turningPage = isForward ? pages[currentPage] : pages[targetIndex];
+        const revealedPage = isForward ? pages[targetIndex] : pages[currentPage];
+
+        pages.forEach((p) => p.classList.remove('is-turning', 'is-revealed'));
+        turningPage.classList.add('is-turning');
+        revealedPage.classList.add('is-revealed');
+
+        void turningPage.offsetWidth;
+
+        if (isForward) {
+          turningPage.classList.remove('active-page');
+          turningPage.classList.add('flipped');
+        } else {
+          turningPage.classList.remove('flipped');
+          turningPage.classList.add('active-page');
+        }
+
+        currentPage = targetIndex;
+        pageCounter.textContent = `0${currentPage + 1} / 0${totalPages}`;
+        prevBtn.disabled = currentPage === 0;
+        nextBtn.disabled = currentPage === totalPages - 1;
+        pageDots.forEach((dot, idx) => {
+          if (idx === currentPage) {
+            dot.classList.remove('w-1.5', 'bg-cream/30');
+            dot.classList.add('w-4', 'bg-marigold');
+          } else {
+            dot.classList.remove('w-4', 'bg-marigold');
+            dot.classList.add('w-1.5', 'bg-cream/30');
+          }
+        });
+
+        setTimeout(() => {
+          settlePages();
+          isAnimating = false;
+        }, 1250);
+      }
+
+      prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
+      nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
+
+      window.addEventListener('keydown', (e) => {
+        if (calendarSheet.classList.contains('open')) {
+          if (e.key === 'Escape') closeCalendarSheet();
+          return;
+        }
+        if (e.key === 'ArrowRight') goToPage(currentPage + 1);
+        if (e.key === 'ArrowLeft') goToPage(currentPage - 1);
+      });
+
+      let startX = 0;
+      let startY = 0;
+      let isDragging = false;
+      const SWIPE_THRESHOLD = 42;
+
+      function handlePointerStart(clientX, clientY, target) {
+        if (calendarSheet.classList.contains('open') || target.closest('button, a')) return;
+        startX = clientX;
+        startY = clientY;
+        isDragging = true;
+      }
+
+      function handlePointerEnd(clientX, clientY) {
+        if (!isDragging) return;
+        isDragging = false;
+        const deltaX = clientX - startX;
+        const deltaY = clientY - startY;
+        if (Math.abs(deltaX) > SWIPE_THRESHOLD && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+          if (deltaX < 0) goToPage(currentPage + 1);
+          else goToPage(currentPage - 1);
+        }
+      }
+
+      cardShell.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) handlePointerStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
+      }, { passive: true });
+
+      cardShell.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length === 1) handlePointerEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+      }, { passive: true });
+
+      cardShell.addEventListener('mousedown', (e) => handlePointerStart(e.clientX, e.clientY, e.target));
+      window.addEventListener('mouseup', (e) => handlePointerEnd(e.clientX, e.clientY));
+
+      /* =====================================================================
+         4. LIVE COUNTDOWN TIMER (TO BARAAT & SHAADI: 28 JAN 2027, 5:30 PM IST)
+         ===================================================================== */
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMinutes = document.getElementById('cdMinutes');
+      const cdSeconds = document.getElementById('cdSeconds');
+      const targetTimestamp = new Date(EVENT_CONFIG.baraat.startIso).getTime();
+
+      function pad2(num) {
+        return String(Math.max(0, num)).padStart(2, '0');
+      }
+
+      function updateCountdown() {
+        const diff = targetTimestamp - Date.now();
+        if (diff <= 0) {
+          cdDays.textContent = cdHours.textContent = cdMinutes.textContent = cdSeconds.textContent = '00';
+          return;
+        }
+        cdDays.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        cdHours.textContent = pad2(Math.floor((diff / 3600000) % 24));
+        cdMinutes.textContent = pad2(Math.floor((diff / 60000) % 60));
+        cdSeconds.textContent = pad2(Math.floor((diff / 1000) % 60));
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* =====================================================================
+         5. SAVE TO CALENDAR (HTML AS SINGLE SOURCE OF TRUTH + 2-EVENT TOGGLE)
+         ===================================================================== */
+      const openCalendarSheetBtn = document.getElementById('openCalendarSheetBtn');
+      const closeCalendarSheetBtn = document.getElementById('closeCalendarSheetBtn');
+      const googleCalendarLink = document.getElementById('googleCalendarLink');
+      const downloadIcsBtn = document.getElementById('downloadIcsBtn');
+      const calendarSheetSubtitle = document.getElementById('calendarSheetSubtitle');
+      const calTabBaraat = document.getElementById('calTabBaraat');
+      const calTabReception = document.getElementById('calTabReception');
+      const toast = document.getElementById('toast');
+
+      let selectedCalendarEventKey = 'baraat';
+
+      function formatUtcForCalendar(isoString) {
+        return new Date(isoString).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+      }
+
+      function getDynamicLocation(key) {
+        const venueEl = document.getElementById(key === 'baraat' ? 'baraatVenueText' : 'receptionVenueText');
+        const cityEl = document.getElementById(key === 'baraat' ? 'baraatCityText' : 'receptionCityText');
+        const venue = venueEl ? venueEl.textContent.trim() : '';
+        const city = cityEl ? cityEl.textContent.trim() : '';
+        if (venue && city) return `${venue}, ${city}`;
+        return venue || city;
+      }
+
+      function syncCalendarSheet() {
+        const ev = EVENT_CONFIG[selectedCalendarEventKey];
+        const startUtc = formatUtcForCalendar(ev.startIso);
+        const endUtc = formatUtcForCalendar(ev.endIso);
+        const dynamicLocation = getDynamicLocation(selectedCalendarEventKey);
+
+        calendarSheetSubtitle.textContent = ev.shortLabel;
+
+        const gcalParams = new URLSearchParams({
+          action: 'TEMPLATE',
+          text: ev.title,
+          dates: `${startUtc}/${endUtc}`,
+          details: ev.description,
+          location: dynamicLocation,
+        });
+        googleCalendarLink.href = `https://calendar.google.com/calendar/render?${gcalParams.toString()}`;
+
+        const isBaraat = selectedCalendarEventKey === 'baraat';
+        calTabBaraat.setAttribute('aria-selected', String(isBaraat));
+        calTabReception.setAttribute('aria-selected', String(!isBaraat));
+
+        if (isBaraat) {
+          calTabBaraat.classList.add('bg-marigold', 'text-posterInk');
+          calTabBaraat.classList.remove('text-creamMuted', 'hover:text-cream');
+          calTabReception.classList.remove('bg-marigold', 'text-posterInk');
+          calTabReception.classList.add('text-creamMuted', 'hover:text-cream');
+        } else {
+          calTabReception.classList.add('bg-marigold', 'text-posterInk');
+          calTabReception.classList.remove('text-creamMuted', 'hover:text-cream');
+          calTabBaraat.classList.remove('bg-marigold', 'text-posterInk');
+          calTabBaraat.classList.add('text-creamMuted', 'hover:text-cream');
+        }
+      }
+
+      calTabBaraat.addEventListener('click', () => {
+        selectedCalendarEventKey = 'baraat';
+        syncCalendarSheet();
+      });
+
+      calTabReception.addEventListener('click', () => {
+        selectedCalendarEventKey = 'reception';
+        syncCalendarSheet();
+      });
+
+      syncCalendarSheet();
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2400);
+      }
+
+      function openCalendarSheet() {
+        syncCalendarSheet();
+        calendarSheet.classList.add('open');
+      }
+
+      function closeCalendarSheet() {
+        calendarSheet.classList.remove('open');
+      }
+
+      openCalendarSheetBtn.addEventListener('click', openCalendarSheet);
+      closeCalendarSheetBtn.addEventListener('click', closeCalendarSheet);
+      calendarSheet.addEventListener('click', (e) => {
+        if (e.target === calendarSheet) closeCalendarSheet();
+      });
+
+      downloadIcsBtn.addEventListener('click', () => {
+        const ev = EVENT_CONFIG[selectedCalendarEventKey];
+        const nowUtc = formatUtcForCalendar(new Date().toISOString());
+        const startUtc = formatUtcForCalendar(ev.startIso);
+        const endUtc = formatUtcForCalendar(ev.endIso);
+        const dynamicLocation = getDynamicLocation(selectedCalendarEventKey);
+
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Sai & Sharmistha//Save the Date//EN',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          'BEGIN:VEVENT',
+          `UID:${ev.uid}`,
+          `DTSTAMP:${nowUtc}`,
+          `DTSTART:${startUtc}`,
+          `DTEND:${endUtc}`,
+          `SUMMARY:${ev.title}`,
+          `DESCRIPTION:${ev.description}`,
+          `LOCATION:${dynamicLocation}`,
+          'END:VEVENT',
+          'END:VCALENDAR',
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = ev.icsFile;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        closeCalendarSheet();
+        showToast('Calendar file saved');
+      });
+
+      /* =====================================================================
+         6. CUSTOM MP3 AUDIO (untill_i_found_you.mp3) + FALLBACK VIOLIN
+         ===================================================================== */
+      const musicBtn = document.getElementById('musicBtn');
+      const musicIconPaused = document.getElementById('musicIconPaused');
+      const musicIconPlaying = document.getElementById('musicIconPlaying');
+
+      let isPlaying = false;
+      let audioCtx = null;
+      let masterGain = null;
+      let bodyLowpass = null;
+      let delaySend = null;
+      let melodyTimer = null;
+      let noteIndex = 0;
+      let customAudioEl = null;
+
+      const BEAT_SEC = 60 / 106;
+      const LA_VIE_EN_ROSE = [
+        [523.25, 2.0, [174.61, 220.0, 261.63, 329.63]],
+        [493.88, 0.5], [440.00, 0.5], [392.00, 0.5], [329.63, 0.5],
+        [523.25, 1.5, [174.61, 220.0, 261.63, 329.63]],
+        [493.88, 0.5], [440.00, 0.5], [392.00, 0.5], [329.63, 0.5], [261.63, 0.5],
+        [493.88, 2.0, [174.61, 220.0, 261.63, 329.63]],
+        [440.00, 0.5], [392.00, 0.5], [329.63, 0.5], [261.63, 0.5],
+        [440.00, 2.5, [196.00, 233.08, 293.66, 349.23]], [0, 0.5],
+        [587.33, 2.0, [196.00, 233.08, 293.66, 349.23]],
+        [523.25, 0.5], [466.16, 0.5], [440.00, 0.5], [349.23, 0.5],
+        [587.33, 1.5, [130.81, 196.00, 233.08, 293.66]],
+        [523.25, 0.5], [466.16, 0.5], [440.00, 0.5], [349.23, 0.5], [293.66, 0.5],
+        [523.25, 2.0, [130.81, 196.00, 233.08, 329.63]],
+        [466.16, 0.5], [440.00, 0.5], [392.00, 0.5], [329.63, 0.5],
+        [349.23, 2.5, [174.61, 220.0, 261.63, 329.63]], [0, 0.5],
+      ];
+
+      function initWebAudio() {
+        if (audioCtx) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.0001;
+        bodyLowpass = audioCtx.createBiquadFilter();
+        bodyLowpass.type = 'lowpass';
+        bodyLowpass.frequency.value = 2400;
+        bodyLowpass.Q.value = 0.7;
+        delaySend = audioCtx.createGain();
+        delaySend.gain.value = 0.3;
+        const delay = audioCtx.createDelay();
+        delay.delayTime.value = 0.28;
+        const feedback = audioCtx.createGain();
+        feedback.gain.value = 0.32;
+        const delayFilter = audioCtx.createBiquadFilter();
+        delayFilter.type = 'lowpass';
+        delayFilter.frequency.value = 1500;
+        bodyLowpass.connect(masterGain);
+        delaySend.connect(delay);
+        delay.connect(delayFilter);
+        delayFilter.connect(feedback);
+        feedback.connect(delay);
+        delayFilter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+      }
+
+      function playHarpChord(freqs, durationSec = 2.0) {
+        if (!audioCtx || !isPlaying) return;
+        const now = audioCtx.currentTime;
+        freqs.forEach((freq, idx) => {
+          const t0 = now + idx * 0.038;
+          const osc = audioCtx.createOscillator();
+          const env = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t0);
+          env.gain.setValueAtTime(0.0001, t0);
+          env.gain.linearRampToValueAtTime(0.026, t0 + 0.025);
+          env.gain.exponentialRampToValueAtTime(0.0001, t0 + durationSec);
+          osc.connect(env);
+          env.connect(bodyLowpass);
+          env.connect(delaySend);
+          osc.start(t0);
+          osc.stop(t0 + durationSec + 0.06);
+        });
+      }
+
+      function playViolinNote(freq, durationSec) {
+        if (!audioCtx || !isPlaying || freq <= 0) return;
+        const now = audioCtx.currentTime;
+        const sawOsc = audioCtx.createOscillator();
+        const triOsc = audioCtx.createOscillator();
+        const srcMix = audioCtx.createGain();
+        const formantLow = audioCtx.createBiquadFilter();
+        const formantHigh = audioCtx.createBiquadFilter();
+        const env = audioCtx.createGain();
+        sawOsc.type = 'sawtooth';
+        triOsc.type = 'triangle';
+        sawOsc.frequency.setValueAtTime(freq, now);
+        triOsc.frequency.setValueAtTime(freq, now);
+        formantLow.type = 'bandpass';
+        formantLow.frequency.value = 450;
+        formantLow.Q.value = 1.2;
+        formantHigh.type = 'bandpass';
+        formantHigh.frequency.value = 1100;
+        formantHigh.Q.value = 1.4;
+        const vibrato = audioCtx.createOscillator();
+        const vibGain = audioCtx.createGain();
+        vibrato.frequency.value = 5.5;
+        vibGain.gain.setValueAtTime(0.0001, now);
+        vibGain.gain.linearRampToValueAtTime(
+          durationSec > 0.45 ? freq * 0.011 : freq * 0.004,
+          now + Math.min(0.2, durationSec * 0.35)
+        );
+        vibrato.connect(vibGain);
+        vibGain.connect(sawOsc.frequency);
+        vibGain.connect(triOsc.frequency);
+        const sawGain = audioCtx.createGain();
+        sawGain.gain.value = 0.42;
+        const triGain = audioCtx.createGain();
+        triGain.gain.value = 0.58;
+        const attack = Math.min(0.09, durationSec * 0.22);
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.11, now + attack);
+        env.gain.setValueAtTime(0.095, now + Math.max(attack, durationSec * 0.75));
+        env.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + 0.06);
+        sawOsc.connect(sawGain);
+        triOsc.connect(triGain);
+        sawGain.connect(srcMix);
+        triGain.connect(srcMix);
+        srcMix.connect(formantLow);
+        srcMix.connect(formantHigh);
+        formantLow.connect(env);
+        formantHigh.connect(env);
+        env.connect(bodyLowpass);
+        env.connect(delaySend);
+        sawOsc.start(now);
+        triOsc.start(now);
+        vibrato.start(now);
+        const stopTime = now + durationSec + 0.1;
+        sawOsc.stop(stopTime);
+        triOsc.stop(stopTime);
+        vibrato.stop(stopTime);
+      }
+
+      function scheduleNextViolinNote() {
+        if (!isPlaying) return;
+        const [freq, beats, chord] = LA_VIE_EN_ROSE[noteIndex % LA_VIE_EN_ROSE.length];
+        const durSec = beats * BEAT_SEC;
+        if (chord) playHarpChord(chord, Math.max(1.6, durSec * 1.35));
+        if (freq > 0) playViolinNote(freq, durSec * 0.96);
+        noteIndex++;
+        melodyTimer = setTimeout(scheduleNextViolinNote, durSec * 1000);
+      }
+
+      function startMusic() {
+        if (EVENT_CONFIG.customAudioUrl) {
+          if (!customAudioEl) {
+            customAudioEl = new Audio(EVENT_CONFIG.customAudioUrl);
+            customAudioEl.loop = true;
+            customAudioEl.volume = 0.45;
+          }
+          customAudioEl.play().catch(() => {});
+        } else {
+          initWebAudio();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.92, now + 0.55);
+          isPlaying = true;
+          if (melodyTimer) clearTimeout(melodyTimer);
+          scheduleNextViolinNote();
+        }
+
+        isPlaying = true;
+        musicBtn.classList.add('music-playing');
+        musicIconPaused.classList.add('hidden');
+        musicIconPlaying.classList.remove('hidden');
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        if (customAudioEl) customAudioEl.pause();
+        if (melodyTimer) {
+          clearTimeout(melodyTimer);
+          melodyTimer = null;
+        }
+        if (audioCtx && masterGain) {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+        }
+
+        musicBtn.classList.remove('music-playing');
+        musicIconPlaying.classList.add('hidden');
+        musicIconPaused.classList.remove('hidden');
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (isPlaying) stopMusic();
+        else startMusic();
+      });
+
+      settlePages();
+    })();
+  </script>
+</body>
+</html>
